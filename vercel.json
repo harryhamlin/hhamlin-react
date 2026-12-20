@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/cabinets", "destination": "/cabinets/", "permanent": true },
+    { "source": "/cabinets/:page(3d|north|south|north-cost)", "destination": "/cabinets/:page/", "permanent": true }
+  ]
+}
