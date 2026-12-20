@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>South Wall Elevation</title>
+<meta name="claude:search" content="A dimensioned blueprint of a Japandi-style built-in on one wall: a door carcass with a braced top and a three-drawer dresser whose slab fronts sit 1" behind a proud maple frame, plus open shelving whose bottom lines up with the dresser top in one continuous maple line. Includes a front elevation, a side section, plan and corner details, parts tables and build notes in classic blueprint styling.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a shop drawing pinned above the workbench — exact, quiet, readable from a step back.
+   IDEA: a classic blueprint sheet with a title block.
+   PICTURE: the dimensioned front elevation itself, full width.
+   COLOUR and TYPE: blueprint blue, white linework, yellow dimension strings; IBM Plex Sans Condensed.
+   LAYOUT: title strip, drawing, then title block + schedule + notes in columns. */
+:root{color-scheme:dark;--bg:#0f3d6e;--bg2:#0b3160;--maple:#d8b77a;--ink:#eaf2ff;--fill:#174a80;--edge:#2a5f97;--wood:#6b5a3a;--acc:#ffd84a;--rule:rgba(234,242,255,.28)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Condensed",Arial Narrow,sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:56px 56px;background-position:-1px -1px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,14px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:700;text-wrap:balance}
+h2{font-size:17px;margin:0 0 10px;color:var(--acc);font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{:root{--bg:#fff;--ink:#111;--fill:#fff;--edge:#ddd;--wood:#e9dcc2;--maple:#ead9b4;--acc:#000}body{background:#fff}.sheet{border-color:#111}}
+</style><style>.bp .box{fill:none;stroke:var(--ink);stroke-width:2}
+.bp .front{fill:var(--fill);stroke:var(--ink);stroke-width:1.3}
+.bp .inset{fill:none;stroke:var(--ink);stroke-width:.7;opacity:.55}
+.bp .swing{fill:none;stroke:var(--ink);stroke-width:.8;stroke-dasharray:6 4;opacity:.6}
+.bp .pull{fill:var(--ink)}
+.bp .edge{fill:var(--edge);stroke:var(--ink);stroke-width:1}
+.bp .shelf{fill:var(--edge);stroke:var(--ink);stroke-width:1}
+.bp .bb{fill:var(--wood);stroke:var(--ink);stroke-width:1.4}
+.bp .bbl{stroke:var(--ink);stroke-width:.5;opacity:.5}
+.bp .ply{fill:var(--edge);stroke:var(--ink);stroke-width:1.2}
+.bp .frame{fill:url(#hx);stroke:var(--ink);stroke-width:1.2;stroke-dasharray:7 3}
+.bp .ceil,.bp .floor{stroke:var(--ink);stroke-width:2.2}
+.bp .ceil{stroke-dasharray:14 5 3 5}
+.bp .hatch{fill:url(#hx);opacity:.7}
+.bp .dim{stroke:var(--acc);stroke-width:1}
+.bp .ext{stroke:var(--acc);stroke-width:.7;opacity:.75}
+.bp .tick{stroke:var(--acc);stroke-width:1.6}
+.bp .lead{stroke:var(--acc);stroke-width:.8}
+.bp .tag{fill:var(--acc)}
+.bp text{font-family:"IBM Plex Sans Condensed",Arial Narrow,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.bp .lb{font-size:13px;font-weight:600;letter-spacing:.06em}
+.bp .lb2{font-size:12px;font-weight:600;letter-spacing:.06em}
+.bp .lb3{font-size:11px}
+.bp .dt{font-size:12px;font-weight:600;fill:var(--acc)}
+.bp .agl{font-size:12px;font-weight:600;fill:var(--acc)}
+.bp .name{font-size:18px;font-weight:700;letter-spacing:.14em}
+
+.bp .grain{stroke:var(--ink);stroke-width:.5;opacity:.18}
+.bp .groove{fill:var(--bg2);stroke:var(--ink);stroke-width:.8}
+.bp .hid{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:5 4;opacity:.8}
+.bp .cut{fill:url(#hx2);stroke:var(--ink);stroke-width:1}
+.bp .beyond{fill:none;stroke:var(--ink);stroke-width:1;opacity:.55}
+.bp .beyond2{fill:var(--edge);stroke:var(--ink);stroke-width:.8;opacity:.7}
+.bp .back{fill:var(--ink);stroke:var(--ink);stroke-width:.5}
+.bp .dado{fill:var(--bg2);stroke:var(--ink);stroke-width:.8}
+.bp .wall{stroke:var(--ink);stroke-width:2.4}
+.bp .wallh{fill:url(#hx)}
+.bp .dot{fill:var(--acc)}
+.bp .bub{fill:none;stroke:var(--acc);stroke-width:1.4;stroke-dasharray:4 3}
+.bp .bubt{font-size:16px;font-weight:700;fill:var(--acc)}
+.bp .lead{fill:none}
+.bp .maple{fill:var(--maple);stroke:var(--ink);stroke-width:.8}
+.bp .brk{fill:none;stroke:var(--ink);stroke-width:1.2}
+.bp .shelfr{fill:var(--maple);stroke:var(--ink);stroke-width:.8;opacity:.75}
+.bp .bb{fill:var(--wood);stroke:var(--ink);stroke-width:1.4}
+.bp .bbl{stroke:var(--ink);stroke-width:.5;opacity:.5}
+.bp .cno{fill:var(--bg);stroke:var(--acc);stroke-width:1.3}
+.bp .cnt{font-size:12px;font-weight:700;fill:var(--acc)}
+.bp .secm{fill:var(--bg);stroke:var(--acc);stroke-width:1.5}
+.bp .sect{font-size:13px;font-weight:700;fill:var(--acc)}</style></head><body>
+<style>.sub{margin:0;opacity:.85}.sheet{border:2px solid var(--ink);padding:clamp(8px,1.5vw,18px);background:var(--bg)}.sheet svg{display:block;width:100%;height:auto}</style>
+<div class="band">
+<h1>South wall (wall 1) — Japandi front elevation</h1>
+<p class="sub">93" W × 19" D on a 91-1/2" × 16" base frame · slab fronts 1" behind a proud maple 1×2 frame, finger-groove pulls · floor to ceiling 106-3/4" · all heights AGL (above floor) · inches</p>
+</div>
+<div class="band" style="padding-top:0"><div class="sheet">
+<svg class="bp" id="bp" viewBox="0 0 991 992" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Front elevation of the south-wall Japandi built-in"><defs><pattern id="hx" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--ink)" stroke-width="1" opacity=".45"/></pattern></defs><line class="ceil" x1="52.00" y1="135.00" x2="941.00" y2="135.00"/>
+<line class="floor" x1="52.00" y1="882.25" x2="941.00" y2="882.25"/>
+<text class="lb2" x="59.00" y="898.35" text-anchor="start">FLOOR</text>
+<rect class="hatch" x="52.0" y="882.25" width="889.0" height="10"/>
+<rect class="frame" x="150.00" y="857.75" width="640.50" height="24.50"/>
+<text class="lb3" x="470.25" y="873.50" text-anchor="middle">BASE FRAME 91-1/2" W × 16" D — recessed 3" behind cabinet face</text>
+<rect class="ply" x="150.00" y="852.50" width="651.00" height="5.25"/>
+<rect class="box" x="150.00" y="733.50" width="217.00" height="119.00"/>
+<rect class="box" x="150.00" y="357.25" width="217.00" height="376.25"/>
+<rect class="box" x="367.00" y="733.50" width="217.00" height="119.00"/>
+<rect class="box" x="367.00" y="357.25" width="217.00" height="376.25"/>
+<rect class="box" x="584.00" y="728.25" width="217.00" height="124.25"/>
+<rect class="box" x="150.00" y="135.00" width="217.00" height="222.25"/>
+<rect class="box" x="367.00" y="135.00" width="217.00" height="222.25"/>
+<rect class="box" x="584.00" y="135.00" width="217.00" height="227.50"/>
+<rect class="maple" x="150.00" y="362.50" width="5.25" height="490.00"/>
+<rect class="maple" x="155.25" y="847.25" width="211.75" height="5.25"/>
+<rect class="maple" x="155.25" y="728.25" width="211.75" height="5.25"/>
+<rect class="maple" x="367.00" y="357.25" width="5.25" height="495.25"/>
+<rect class="maple" x="578.75" y="357.25" width="5.25" height="495.25"/>
+<rect class="maple" x="372.25" y="847.25" width="206.50" height="5.25"/>
+<rect class="maple" x="372.25" y="728.25" width="206.50" height="5.25"/>
+<rect class="maple" x="372.25" y="357.25" width="206.50" height="5.25"/>
+<rect class="maple" x="795.75" y="728.25" width="5.25" height="124.25"/>
+<rect class="maple" x="584.00" y="847.25" width="211.75" height="5.25"/>
+<rect class="maple" x="584.00" y="728.25" width="211.75" height="5.25"/>
+<rect class="maple" x="150.00" y="135.00" width="5.25" height="227.50"/>
+<rect class="maple" x="155.25" y="357.25" width="211.75" height="5.25"/>
+<rect class="maple" x="155.25" y="135.00" width="211.75" height="5.25"/>
+<rect class="maple" x="367.00" y="135.00" width="5.25" height="222.25"/>
+<rect class="maple" x="578.75" y="135.00" width="5.25" height="222.25"/>
+<rect class="maple" x="372.25" y="135.00" width="206.50" height="5.25"/>
+<rect class="maple" x="795.75" y="135.00" width="5.25" height="227.50"/>
+<rect class="maple" x="584.00" y="357.25" width="211.75" height="5.25"/>
+<rect class="maple" x="584.00" y="135.00" width="211.75" height="5.25"/>
+<rect class="bb" x="584.00" y="717.75" width="217.00" height="10.50"/>
+<line class="bbl" x1="602.08" y1="728.25" x2="602.08" y2="717.75"/>
+<line class="bbl" x1="620.17" y1="728.25" x2="620.17" y2="717.75"/>
+<line class="bbl" x1="638.25" y1="728.25" x2="638.25" y2="717.75"/>
+<line class="bbl" x1="656.33" y1="728.25" x2="656.33" y2="717.75"/>
+<line class="bbl" x1="674.42" y1="728.25" x2="674.42" y2="717.75"/>
+<line class="bbl" x1="692.50" y1="728.25" x2="692.50" y2="717.75"/>
+<line class="bbl" x1="710.58" y1="728.25" x2="710.58" y2="717.75"/>
+<line class="bbl" x1="728.67" y1="728.25" x2="728.67" y2="717.75"/>
+<line class="bbl" x1="746.75" y1="728.25" x2="746.75" y2="717.75"/>
+<line class="bbl" x1="764.83" y1="728.25" x2="764.83" y2="717.75"/>
+<line class="bbl" x1="782.92" y1="728.25" x2="782.92" y2="717.75"/>
+<text class="lb3" x="692.50" y="691.85" text-anchor="middle">BUTCHER BLOCK BENCH 31 × 19 × 1-1/2</text>
+<text class="lb3" x="692.50" y="707.25" text-anchor="middle">seat at 23-1/2" AGL</text>
+<text class="lb" x="692.50" y="539.25" text-anchor="middle">BENCH OPENING</text>
+<text class="lb3" x="692.50" y="557.45" text-anchor="middle">50-3/4" clear above the seat</text>
+<rect class="shelfr" x="372.25" y="604.58" width="206.50" height="5.25"/>
+<text class="lb3" x="475.50" y="593.38" text-anchor="middle">adj. shelf 39-11/16" AGL, set 1" back</text>
+<rect class="shelfr" x="372.25" y="480.92" width="206.50" height="5.25"/>
+<text class="lb3" x="475.50" y="469.72" text-anchor="middle">adj. shelf 57-5/16" AGL, set 1" back</text>
+<rect class="shelfr" x="372.25" y="246.12" width="206.50" height="5.25"/>
+<text class="lb3" x="475.50" y="234.93" text-anchor="middle">adj. shelf 90-7/8" AGL</text>
+<text class="lb" x="475.50" y="653.23" text-anchor="middle">OPEN SHELVING</text>
+<text class="lb3" x="475.50" y="671.43" text-anchor="middle">16-15/16" openings</text>
+<text class="lb" x="475.50" y="287.78" text-anchor="middle">OPEN</text>
+<text class="lb3" x="475.50" y="305.28" text-anchor="middle">bottomless, stands on box 5</text>
+<rect class="front" x="156.12" y="790.81" width="210.00" height="55.56"/>
+<line class="grain" x1="162.90" y1="843.57" x2="162.90" y2="793.61"/>
+<line class="grain" x1="177.10" y1="843.57" x2="177.10" y2="793.61"/>
+<line class="grain" x1="193.46" y1="843.57" x2="193.46" y2="793.61"/>
+<line class="grain" x1="202.91" y1="843.57" x2="202.91" y2="793.61"/>
+<line class="grain" x1="216.57" y1="843.57" x2="216.57" y2="793.61"/>
+<line class="grain" x1="230.53" y1="843.57" x2="230.53" y2="793.61"/>
+<line class="grain" x1="240.45" y1="843.57" x2="240.45" y2="793.61"/>
+<line class="grain" x1="256.50" y1="843.57" x2="256.50" y2="793.61"/>
+<line class="grain" x1="270.79" y1="843.57" x2="270.79" y2="793.61"/>
+<line class="grain" x1="285.46" y1="843.57" x2="285.46" y2="793.61"/>
+<line class="grain" x1="292.89" y1="843.57" x2="292.89" y2="793.61"/>
+<line class="grain" x1="307.95" y1="843.57" x2="307.95" y2="793.61"/>
+<line class="grain" x1="319.46" y1="843.57" x2="319.46" y2="793.61"/>
+<line class="grain" x1="338.80" y1="843.57" x2="338.80" y2="793.61"/>
+<line class="grain" x1="351.12" y1="843.57" x2="351.12" y2="793.61"/>
+<line class="grain" x1="358.95" y1="843.57" x2="358.95" y2="793.61"/>
+<rect class="groove" x="156.12" y="790.81" width="210.00" height="4.20"/>
+<text class="lb3" x="261.12" y="828.39" text-anchor="middle">DRAWER 30" × 7-15/16"</text>
+<rect class="front" x="156.12" y="734.38" width="210.00" height="55.56"/>
+<line class="grain" x1="162.90" y1="787.14" x2="162.90" y2="737.18"/>
+<line class="grain" x1="177.10" y1="787.14" x2="177.10" y2="737.18"/>
+<line class="grain" x1="193.46" y1="787.14" x2="193.46" y2="737.18"/>
+<line class="grain" x1="202.91" y1="787.14" x2="202.91" y2="737.18"/>
+<line class="grain" x1="216.57" y1="787.14" x2="216.57" y2="737.18"/>
+<line class="grain" x1="230.53" y1="787.14" x2="230.53" y2="737.18"/>
+<line class="grain" x1="240.45" y1="787.14" x2="240.45" y2="737.18"/>
+<line class="grain" x1="256.50" y1="787.14" x2="256.50" y2="737.18"/>
+<line class="grain" x1="270.79" y1="787.14" x2="270.79" y2="737.18"/>
+<line class="grain" x1="285.46" y1="787.14" x2="285.46" y2="737.18"/>
+<line class="grain" x1="292.89" y1="787.14" x2="292.89" y2="737.18"/>
+<line class="grain" x1="307.95" y1="787.14" x2="307.95" y2="737.18"/>
+<line class="grain" x1="319.46" y1="787.14" x2="319.46" y2="737.18"/>
+<line class="grain" x1="338.80" y1="787.14" x2="338.80" y2="737.18"/>
+<line class="grain" x1="351.12" y1="787.14" x2="351.12" y2="737.18"/>
+<line class="grain" x1="358.95" y1="787.14" x2="358.95" y2="737.18"/>
+<rect class="groove" x="156.12" y="734.38" width="210.00" height="4.20"/>
+<text class="lb3" x="261.12" y="771.96" text-anchor="middle">DRAWER 30" × 7-15/16"</text>
+<rect class="front" x="373.12" y="790.81" width="204.75" height="55.56"/>
+<line class="grain" x1="380.15" y1="843.57" x2="380.15" y2="793.61"/>
+<line class="grain" x1="393.30" y1="843.57" x2="393.30" y2="793.61"/>
+<line class="grain" x1="403.99" y1="843.57" x2="403.99" y2="793.61"/>
+<line class="grain" x1="416.97" y1="843.57" x2="416.97" y2="793.61"/>
+<line class="grain" x1="426.42" y1="843.57" x2="426.42" y2="793.61"/>
+<line class="grain" x1="438.53" y1="843.57" x2="438.53" y2="793.61"/>
+<line class="grain" x1="456.14" y1="843.57" x2="456.14" y2="793.61"/>
+<line class="grain" x1="465.50" y1="843.57" x2="465.50" y2="793.61"/>
+<line class="grain" x1="479.90" y1="843.57" x2="479.90" y2="793.61"/>
+<line class="grain" x1="493.63" y1="843.57" x2="493.63" y2="793.61"/>
+<line class="grain" x1="505.15" y1="843.57" x2="505.15" y2="793.61"/>
+<line class="grain" x1="522.10" y1="843.57" x2="522.10" y2="793.61"/>
+<line class="grain" x1="535.20" y1="843.57" x2="535.20" y2="793.61"/>
+<line class="grain" x1="551.88" y1="843.57" x2="551.88" y2="793.61"/>
+<line class="grain" x1="562.46" y1="843.57" x2="562.46" y2="793.61"/>
+<rect class="groove" x="373.12" y="790.81" width="204.75" height="4.20"/>
+<text class="lb3" x="475.50" y="828.39" text-anchor="middle">DRAWER 29-1/4" × 7-15/16"</text>
+<rect class="front" x="373.12" y="734.38" width="204.75" height="55.56"/>
+<line class="grain" x1="380.15" y1="787.14" x2="380.15" y2="737.18"/>
+<line class="grain" x1="393.30" y1="787.14" x2="393.30" y2="737.18"/>
+<line class="grain" x1="403.99" y1="787.14" x2="403.99" y2="737.18"/>
+<line class="grain" x1="416.97" y1="787.14" x2="416.97" y2="737.18"/>
+<line class="grain" x1="426.42" y1="787.14" x2="426.42" y2="737.18"/>
+<line class="grain" x1="438.53" y1="787.14" x2="438.53" y2="737.18"/>
+<line class="grain" x1="456.14" y1="787.14" x2="456.14" y2="737.18"/>
+<line class="grain" x1="465.50" y1="787.14" x2="465.50" y2="737.18"/>
+<line class="grain" x1="479.90" y1="787.14" x2="479.90" y2="737.18"/>
+<line class="grain" x1="493.63" y1="787.14" x2="493.63" y2="737.18"/>
+<line class="grain" x1="505.15" y1="787.14" x2="505.15" y2="737.18"/>
+<line class="grain" x1="522.10" y1="787.14" x2="522.10" y2="737.18"/>
+<line class="grain" x1="535.20" y1="787.14" x2="535.20" y2="737.18"/>
+<line class="grain" x1="551.88" y1="787.14" x2="551.88" y2="737.18"/>
+<line class="grain" x1="562.46" y1="787.14" x2="562.46" y2="737.18"/>
+<rect class="groove" x="373.12" y="734.38" width="204.75" height="4.20"/>
+<text class="lb3" x="475.50" y="771.96" text-anchor="middle">DRAWER 29-1/4" × 7-15/16"</text>
+<rect class="front" x="584.88" y="790.81" width="210.00" height="55.56"/>
+<line class="grain" x1="603.56" y1="843.57" x2="603.56" y2="793.61"/>
+<line class="grain" x1="615.14" y1="843.57" x2="615.14" y2="793.61"/>
+<line class="grain" x1="626.94" y1="843.57" x2="626.94" y2="793.61"/>
+<line class="grain" x1="646.28" y1="843.57" x2="646.28" y2="793.61"/>
+<line class="grain" x1="659.56" y1="843.57" x2="659.56" y2="793.61"/>
+<line class="grain" x1="671.56" y1="843.57" x2="671.56" y2="793.61"/>
+<line class="grain" x1="683.75" y1="843.57" x2="683.75" y2="793.61"/>
+<line class="grain" x1="693.75" y1="843.57" x2="693.75" y2="793.61"/>
+<line class="grain" x1="706.33" y1="843.57" x2="706.33" y2="793.61"/>
+<line class="grain" x1="720.13" y1="843.57" x2="720.13" y2="793.61"/>
+<line class="grain" x1="731.59" y1="843.57" x2="731.59" y2="793.61"/>
+<line class="grain" x1="750.74" y1="843.57" x2="750.74" y2="793.61"/>
+<line class="grain" x1="760.96" y1="843.57" x2="760.96" y2="793.61"/>
+<line class="grain" x1="778.01" y1="843.57" x2="778.01" y2="793.61"/>
+<line class="grain" x1="787.45" y1="843.57" x2="787.45" y2="793.61"/>
+<rect class="groove" x="584.88" y="790.81" width="210.00" height="4.20"/>
+<text class="lb3" x="689.88" y="828.39" text-anchor="middle">DRAWER 30" × 7-15/16"</text>
+<rect class="front" x="584.88" y="734.38" width="210.00" height="55.56"/>
+<line class="grain" x1="603.56" y1="787.14" x2="603.56" y2="737.18"/>
+<line class="grain" x1="615.14" y1="787.14" x2="615.14" y2="737.18"/>
+<line class="grain" x1="626.94" y1="787.14" x2="626.94" y2="737.18"/>
+<line class="grain" x1="646.28" y1="787.14" x2="646.28" y2="737.18"/>
+<line class="grain" x1="659.56" y1="787.14" x2="659.56" y2="737.18"/>
+<line class="grain" x1="671.56" y1="787.14" x2="671.56" y2="737.18"/>
+<line class="grain" x1="683.75" y1="787.14" x2="683.75" y2="737.18"/>
+<line class="grain" x1="693.75" y1="787.14" x2="693.75" y2="737.18"/>
+<line class="grain" x1="706.33" y1="787.14" x2="706.33" y2="737.18"/>
+<line class="grain" x1="720.13" y1="787.14" x2="720.13" y2="737.18"/>
+<line class="grain" x1="731.59" y1="787.14" x2="731.59" y2="737.18"/>
+<line class="grain" x1="750.74" y1="787.14" x2="750.74" y2="737.18"/>
+<line class="grain" x1="760.96" y1="787.14" x2="760.96" y2="737.18"/>
+<line class="grain" x1="778.01" y1="787.14" x2="778.01" y2="737.18"/>
+<line class="grain" x1="787.45" y1="787.14" x2="787.45" y2="737.18"/>
+<rect class="groove" x="584.88" y="734.38" width="210.00" height="4.20"/>
+<text class="lb3" x="689.88" y="771.96" text-anchor="middle">DRAWER 30" × 7-15/16"</text>
+<rect class="front" x="156.12" y="363.38" width="104.56" height="364.00"/>
+<line class="grain" x1="162.90" y1="724.57" x2="162.90" y2="366.18"/>
+<line class="grain" x1="177.10" y1="724.57" x2="177.10" y2="366.18"/>
+<line class="grain" x1="193.46" y1="724.57" x2="193.46" y2="366.18"/>
+<line class="grain" x1="202.91" y1="724.57" x2="202.91" y2="366.18"/>
+<line class="grain" x1="216.57" y1="724.57" x2="216.57" y2="366.18"/>
+<line class="grain" x1="230.53" y1="724.57" x2="230.53" y2="366.18"/>
+<line class="grain" x1="240.45" y1="724.57" x2="240.45" y2="366.18"/>
+<polyline class="swing" points="260.69,363.38 156.12,545.38 260.69,727.38"/>
+<rect class="groove" x="255.44" y="363.38" width="5.25" height="63.00"/>
+<rect class="front" x="261.56" y="363.38" width="104.56" height="364.00"/>
+<line class="grain" x1="270.79" y1="724.57" x2="270.79" y2="366.18"/>
+<line class="grain" x1="285.46" y1="724.57" x2="285.46" y2="366.18"/>
+<line class="grain" x1="292.89" y1="724.57" x2="292.89" y2="366.18"/>
+<line class="grain" x1="307.95" y1="724.57" x2="307.95" y2="366.18"/>
+<line class="grain" x1="319.46" y1="724.57" x2="319.46" y2="366.18"/>
+<line class="grain" x1="338.80" y1="724.57" x2="338.80" y2="366.18"/>
+<line class="grain" x1="351.12" y1="724.57" x2="351.12" y2="366.18"/>
+<line class="grain" x1="358.95" y1="724.57" x2="358.95" y2="366.18"/>
+<polyline class="swing" points="261.56,363.38 366.12,545.38 261.56,727.38"/>
+<rect class="groove" x="261.56" y="363.38" width="5.25" height="63.00"/>
+<text class="lb3" x="261.12" y="644.25" text-anchor="middle">2× SLAB DOOR 14-15/16" × 52"</text>
+<rect class="front" x="156.12" y="141.12" width="104.56" height="215.25"/>
+<line class="grain" x1="162.90" y1="353.57" x2="162.90" y2="143.93"/>
+<line class="grain" x1="177.10" y1="353.57" x2="177.10" y2="143.93"/>
+<line class="grain" x1="193.46" y1="353.57" x2="193.46" y2="143.93"/>
+<line class="grain" x1="202.91" y1="353.57" x2="202.91" y2="143.93"/>
+<line class="grain" x1="216.57" y1="353.57" x2="216.57" y2="143.93"/>
+<line class="grain" x1="230.53" y1="353.57" x2="230.53" y2="143.93"/>
+<line class="grain" x1="240.45" y1="353.57" x2="240.45" y2="143.93"/>
+<polyline class="swing" points="260.69,141.12 156.12,248.75 260.69,356.38"/>
+<rect class="groove" x="255.44" y="141.12" width="5.25" height="63.00"/>
+<rect class="front" x="261.56" y="141.12" width="104.56" height="215.25"/>
+<line class="grain" x1="270.79" y1="353.57" x2="270.79" y2="143.93"/>
+<line class="grain" x1="285.46" y1="353.57" x2="285.46" y2="143.93"/>
+<line class="grain" x1="292.89" y1="353.57" x2="292.89" y2="143.93"/>
+<line class="grain" x1="307.95" y1="353.57" x2="307.95" y2="143.93"/>
+<line class="grain" x1="319.46" y1="353.57" x2="319.46" y2="143.93"/>
+<line class="grain" x1="338.80" y1="353.57" x2="338.80" y2="143.93"/>
+<line class="grain" x1="351.12" y1="353.57" x2="351.12" y2="143.93"/>
+<line class="grain" x1="358.95" y1="353.57" x2="358.95" y2="143.93"/>
+<polyline class="swing" points="261.56,141.12 366.12,248.75 261.56,356.38"/>
+<rect class="groove" x="261.56" y="141.12" width="5.25" height="63.00"/>
+<text class="lb3" x="261.12" y="294.25" text-anchor="middle">2× SLAB DOOR 14-15/16" × 30-3/4"</text>
+<rect class="front" x="584.88" y="141.12" width="104.56" height="215.25"/>
+<line class="grain" x1="603.56" y1="353.57" x2="603.56" y2="143.93"/>
+<line class="grain" x1="615.14" y1="353.57" x2="615.14" y2="143.93"/>
+<line class="grain" x1="626.94" y1="353.57" x2="626.94" y2="143.93"/>
+<line class="grain" x1="646.28" y1="353.57" x2="646.28" y2="143.93"/>
+<line class="grain" x1="659.56" y1="353.57" x2="659.56" y2="143.93"/>
+<line class="grain" x1="671.56" y1="353.57" x2="671.56" y2="143.93"/>
+<line class="grain" x1="683.75" y1="353.57" x2="683.75" y2="143.93"/>
+<polyline class="swing" points="689.44,141.12 584.88,248.75 689.44,356.38"/>
+<rect class="groove" x="684.19" y="141.12" width="5.25" height="63.00"/>
+<rect class="front" x="690.31" y="141.12" width="104.56" height="215.25"/>
+<line class="grain" x1="706.33" y1="353.57" x2="706.33" y2="143.93"/>
+<line class="grain" x1="720.13" y1="353.57" x2="720.13" y2="143.93"/>
+<line class="grain" x1="731.59" y1="353.57" x2="731.59" y2="143.93"/>
+<line class="grain" x1="750.74" y1="353.57" x2="750.74" y2="143.93"/>
+<line class="grain" x1="760.96" y1="353.57" x2="760.96" y2="143.93"/>
+<line class="grain" x1="778.01" y1="353.57" x2="778.01" y2="143.93"/>
+<line class="grain" x1="787.45" y1="353.57" x2="787.45" y2="143.93"/>
+<polyline class="swing" points="690.31,141.12 794.88,248.75 690.31,356.38"/>
+<rect class="groove" x="690.31" y="141.12" width="5.25" height="63.00"/>
+<text class="lb3" x="689.88" y="294.25" text-anchor="middle">2× SLAB DOOR 14-15/16" × 30-3/4"</text>
+<text class="lb3" x="261.30" y="659.65" text-anchor="middle">fronts set 1" behind the maple frame</text>
+<rect class="hid" x="361.75" y="738.75" width="5.25" height="108.50"/>
+<rect class="hid" x="361.75" y="362.50" width="5.25" height="365.75"/>
+<rect class="hid" x="155.25" y="733.50" width="211.75" height="5.25"/>
+<rect class="hid" x="372.25" y="733.50" width="206.50" height="5.25"/>
+<rect class="hid" x="361.75" y="140.25" width="5.25" height="217.00"/>
+<rect class="hid" x="584.00" y="733.50" width="5.25" height="113.75"/>
+<rect class="hid" x="584.00" y="140.25" width="5.25" height="217.00"/>
+<rect class="hid" x="155.25" y="545.38" width="206.50" height="5.25"/>
+<text class="lb3" x="165.40" y="540.12" text-anchor="start">adj. shelf (hidden, optional)</text>
+<rect class="hid" x="155.25" y="246.12" width="206.50" height="5.25"/>
+<rect class="hid" x="589.25" y="246.12" width="206.50" height="5.25"/>
+<polyline class="lead" points="364.38,462.25 335.50,451.05"/>
+<text class="lb3" x="333.40" y="453.85" text-anchor="end">set-back wall (hidden)</text>
+<polyline class="lead" points="586.62,210.25 615.50,199.05"/>
+<text class="lb3" x="617.60" y="201.85" text-anchor="start">set-back wall (hidden)</text>
+<polyline class="lead" points="766.00,359.88 755.50,384.90 741.50,384.90"/>
+<text class="lb3" x="739.40" y="381.75" text-anchor="end">one maple line, 74-1/4"–75"</text>
+<polyline class="lead" points="402.00,730.88 402.00,706.55"/>
+<text class="lb3" x="475.50" y="702.35" text-anchor="middle">one maple line, 21-1/4"–22"</text>
+<circle class="cno" cx="168.20" cy="750.30" r="9"/>
+<text class="cnt" x="168.20" y="754.30" text-anchor="middle">1</text>
+<circle class="cno" cx="168.20" cy="374.05" r="9"/>
+<text class="cnt" x="168.20" y="378.05" text-anchor="middle">2</text>
+<circle class="cno" cx="168.20" cy="151.80" r="9"/>
+<text class="cnt" x="168.20" y="155.80" text-anchor="middle">3</text>
+<circle class="cno" cx="385.20" cy="750.30" r="9"/>
+<text class="cnt" x="385.20" y="754.30" text-anchor="middle">4</text>
+<circle class="cno" cx="385.20" cy="374.05" r="9"/>
+<text class="cnt" x="385.20" y="378.05" text-anchor="middle">5</text>
+<circle class="cno" cx="385.20" cy="151.80" r="9"/>
+<text class="cnt" x="385.20" y="155.80" text-anchor="middle">6</text>
+<circle class="cno" cx="602.20" cy="745.05" r="9"/>
+<text class="cnt" x="602.20" y="749.05" text-anchor="middle">7</text>
+<circle class="cno" cx="602.20" cy="151.80" r="9"/>
+<text class="cnt" x="602.20" y="155.80" text-anchor="middle">8</text>
+<text class="name" x="258.50" y="51.00" text-anchor="middle">LEFT</text>
+<text class="name" x="475.50" y="51.00" text-anchor="middle">MIDDLE</text>
+<text class="name" x="692.50" y="51.00" text-anchor="middle">RIGHT</text>
+<line class="ext" x1="150.00" y1="135.00" x2="150.00" y2="108.40"/>
+<line class="ext" x1="367.00" y1="135.00" x2="367.00" y2="108.40"/>
+<line class="dim" x1="150.00" y1="112.60" x2="367.00" y2="112.60"/>
+<line class="tick" x1="146.00" y1="116.60" x2="154.00" y2="108.60"/>
+<line class="tick" x1="363.00" y1="116.60" x2="371.00" y2="108.60"/>
+<text class="dt" x="258.50" y="108.40" text-anchor="middle">31"</text>
+<line class="ext" x1="367.00" y1="135.00" x2="367.00" y2="108.40"/>
+<line class="ext" x1="584.00" y1="135.00" x2="584.00" y2="108.40"/>
+<line class="dim" x1="367.00" y1="112.60" x2="584.00" y2="112.60"/>
+<line class="tick" x1="363.00" y1="116.60" x2="371.00" y2="108.60"/>
+<line class="tick" x1="580.00" y1="116.60" x2="588.00" y2="108.60"/>
+<text class="dt" x="475.50" y="108.40" text-anchor="middle">31"</text>
+<line class="ext" x1="584.00" y1="135.00" x2="584.00" y2="108.40"/>
+<line class="ext" x1="801.00" y1="135.00" x2="801.00" y2="108.40"/>
+<line class="dim" x1="584.00" y1="112.60" x2="801.00" y2="112.60"/>
+<line class="tick" x1="580.00" y1="116.60" x2="588.00" y2="108.60"/>
+<line class="tick" x1="797.00" y1="116.60" x2="805.00" y2="108.60"/>
+<text class="dt" x="692.50" y="108.40" text-anchor="middle">31"</text>
+<line class="dim" x1="150.00" y1="90.20" x2="801.00" y2="90.20"/>
+<line class="tick" x1="146.00" y1="94.20" x2="154.00" y2="86.20"/>
+<line class="tick" x1="797.00" y1="94.20" x2="805.00" y2="86.20"/>
+<text class="dt" x="475.50" y="86.00" text-anchor="middle">93" OVERALL CABINET WIDTH</text>
+<line class="ext" x1="150.00" y1="882.25" x2="150.00" y2="931.95"/>
+<line class="ext" x1="790.50" y1="882.25" x2="790.50" y2="931.95"/>
+<line class="dim" x1="150.00" y1="927.75" x2="790.50" y2="927.75"/>
+<line class="tick" x1="146.00" y1="931.75" x2="154.00" y2="923.75"/>
+<line class="tick" x1="786.50" y1="931.75" x2="794.50" y2="923.75"/>
+<text class="dt" x="470.25" y="923.55" text-anchor="middle">91-1/2" BASE FRAME</text>
+<line class="ext" x1="790.50" y1="882.25" x2="790.50" y2="931.95"/>
+<line class="ext" x1="801.00" y1="882.25" x2="801.00" y2="931.95"/>
+<line class="dim" x1="790.50" y1="927.75" x2="801.00" y2="927.75"/>
+<line class="tick" x1="786.50" y1="931.75" x2="794.50" y2="923.75"/>
+<line class="tick" x1="797.00" y1="931.75" x2="805.00" y2="923.75"/>
+<text class="dt" x="795.75" y="949.45" text-anchor="middle">1-1/2" overhang</text>
+<line class="ext" x1="804.50" y1="882.25" x2="836.70" y2="882.25"/>
+<line class="ext" x1="804.50" y1="857.75" x2="836.70" y2="857.75"/>
+<line class="dim" x1="832.50" y1="882.25" x2="832.50" y2="857.75"/>
+<line class="tick" x1="828.50" y1="886.25" x2="836.50" y2="878.25"/>
+<line class="tick" x1="828.50" y1="861.75" x2="836.50" y2="853.75"/>
+<text class="dt" x="840.90" y="876.65" text-anchor="start">3-1/2" frame</text>
+<line class="ext" x1="804.50" y1="857.75" x2="836.70" y2="857.75"/>
+<line class="ext" x1="804.50" y1="852.50" x2="836.70" y2="852.50"/>
+<line class="dim" x1="832.50" y1="857.75" x2="832.50" y2="852.50"/>
+<line class="tick" x1="828.50" y1="861.75" x2="836.50" y2="853.75"/>
+<line class="tick" x1="828.50" y1="856.50" x2="836.50" y2="848.50"/>
+<text class="dt" x="840.90" y="843.05" text-anchor="start">3/4" ply</text>
+<line class="ext" x1="804.50" y1="852.50" x2="836.70" y2="852.50"/>
+<line class="ext" x1="804.50" y1="728.25" x2="836.70" y2="728.25"/>
+<line class="dim" x1="832.50" y1="852.50" x2="832.50" y2="728.25"/>
+<line class="tick" x1="828.50" y1="856.50" x2="836.50" y2="848.50"/>
+<line class="tick" x1="828.50" y1="732.25" x2="836.50" y2="724.25"/>
+<text class="dt" x="828.30" y="790.38" text-anchor="middle" transform="rotate(-90 828.30 790.38)">17-3/4" BASE</text>
+<line class="ext" x1="804.50" y1="362.50" x2="836.70" y2="362.50"/>
+<line class="ext" x1="804.50" y1="135.00" x2="836.70" y2="135.00"/>
+<line class="dim" x1="832.50" y1="362.50" x2="832.50" y2="135.00"/>
+<line class="tick" x1="828.50" y1="366.50" x2="836.50" y2="358.50"/>
+<line class="tick" x1="828.50" y1="139.00" x2="836.50" y2="131.00"/>
+<text class="dt" x="828.30" y="248.75" text-anchor="middle" transform="rotate(-90 828.30 248.75)">32-1/2" UPPER</text>
+<line class="ext" x1="804.50" y1="852.50" x2="882.20" y2="852.50"/>
+<line class="ext" x1="804.50" y1="733.50" x2="882.20" y2="733.50"/>
+<line class="dim" x1="878.00" y1="852.50" x2="878.00" y2="733.50"/>
+<line class="tick" x1="874.00" y1="856.50" x2="882.00" y2="848.50"/>
+<line class="tick" x1="874.00" y1="737.50" x2="882.00" y2="729.50"/>
+<text class="dt" x="873.80" y="793.00" text-anchor="middle" transform="rotate(-90 873.80 793.00)">17"</text>
+<line class="ext" x1="804.50" y1="733.50" x2="882.20" y2="733.50"/>
+<line class="ext" x1="804.50" y1="357.25" x2="882.20" y2="357.25"/>
+<line class="dim" x1="878.00" y1="733.50" x2="878.00" y2="357.25"/>
+<line class="tick" x1="874.00" y1="737.50" x2="882.00" y2="729.50"/>
+<line class="tick" x1="874.00" y1="361.25" x2="882.00" y2="353.25"/>
+<text class="dt" x="873.80" y="545.38" text-anchor="middle" transform="rotate(-90 873.80 545.38)">53-3/4" BOXES 2 + 5</text>
+<line class="dim" x1="927.00" y1="882.25" x2="927.00" y2="135.00"/>
+<line class="tick" x1="923.00" y1="886.25" x2="931.00" y2="878.25"/>
+<line class="tick" x1="923.00" y1="139.00" x2="931.00" y2="131.00"/>
+<text class="dt" x="922.80" y="508.62" text-anchor="middle" transform="rotate(-90 922.80 508.62)">106-3/4" FLOOR → CEILING</text>
+<line class="ext" x1="125.50" y1="857.75" x2="147.20" y2="857.75"/>
+<path class="tag" d="M125.50,857.75 l-6,-6 l12,0 z"/>
+<text class="agl" x="115.50" y="872.75" text-anchor="end">3-1/2" AGL</text>
+<line class="ext" x1="125.50" y1="852.50" x2="147.20" y2="852.50"/>
+<path class="tag" d="M125.50,852.50 l-6,-6 l12,0 z"/>
+<text class="agl" x="115.50" y="846.50" text-anchor="end">4-1/4" AGL</text>
+<line class="ext" x1="125.50" y1="733.50" x2="147.20" y2="733.50"/>
+<path class="tag" d="M125.50,733.50 l-6,-6 l12,0 z"/>
+<text class="agl" x="115.50" y="748.50" text-anchor="end">21-1/4" AGL</text>
+<line class="ext" x1="125.50" y1="728.25" x2="147.20" y2="728.25"/>
+<path class="tag" d="M125.50,728.25 l-6,-6 l12,0 z"/>
+<text class="agl" x="115.50" y="722.25" text-anchor="end">22" AGL</text>
+<line class="ext" x1="125.50" y1="362.50" x2="147.20" y2="362.50"/>
+<path class="tag" d="M125.50,362.50 l-6,-6 l12,0 z"/>
+<text class="agl" x="115.50" y="377.50" text-anchor="end">74-1/4" AGL</text>
+<line class="ext" x1="125.50" y1="357.25" x2="147.20" y2="357.25"/>
+<path class="tag" d="M125.50,357.25 l-6,-6 l12,0 z"/>
+<text class="agl" x="115.50" y="351.25" text-anchor="end">75" AGL</text>
+<line class="ext" x1="125.50" y1="135.00" x2="147.20" y2="135.00"/>
+<path class="tag" d="M125.50,135.00 l-6,-6 l12,0 z"/>
+<text class="agl" x="115.50" y="129.00" text-anchor="end">106-3/4" AGL</text>
+<line class="dim" x1="206.00" y1="974.65" x2="248.00" y2="974.65"/>
+<circle class="secm" cx="206.00" cy="974.65" r="10"/>
+<text class="sect" x="206.00" y="979.15" text-anchor="middle">A</text>
+<path class="tag" d="M196.00,974.65 l-9,0 l9,-6 z"/>
+<line class="dim" x1="206.00" y1="67.80" x2="248.00" y2="67.80"/>
+<circle class="secm" cx="206.00" cy="67.80" r="10"/>
+<text class="sect" x="206.00" y="72.30" text-anchor="middle">A</text>
+<path class="tag" d="M196.00,67.80 l-9,0 l9,-6 z"/>
+<line class="dim" x1="248.00" y1="974.65" x2="248.00" y2="962.75"/>
+<line class="dim" x1="248.00" y1="67.80" x2="248.00" y2="79.00"/></svg>
+</div></div>
+
+<style>.views{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:24px;align-items:start}.views h3{margin:0 0 8px;font-size:17px;color:var(--acc)}.views svg{display:block;width:100%;height:auto}.views p{margin:10px 0 0;font-size:15px;opacity:.85}@media(max-width:700px){.views{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="band" style="padding-top:0"><div class="sheet views">
+<div><h3>Section A-A — through the left column</h3><svg class="bp" id="secA" viewBox="0 0 464 1018" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Section A-A through the left column of the south-wall built-in"><defs><pattern id="hx" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--ink)" stroke-width="1" opacity=".45"/></pattern><pattern id="hx2" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="var(--edge)"/><line x1="0" y1="0" x2="0" y2="4" stroke="var(--ink)" stroke-width=".8" opacity=".5"/></pattern></defs><line class="ceil" x1="118.50" y1="133.00" x2="314.50" y2="133.00"/>
+<line class="floor" x1="118.50" y1="880.25" x2="314.50" y2="880.25"/>
+<rect class="wallh" x="293.50" y="133.00" width="11.20" height="747.25"/>
+<line class="wall" x1="293.50" y1="880.25" x2="293.50" y2="133.00"/>
+<rect class="frame" x="181.50" y="855.75" width="112.00" height="24.50"/>
+<rect class="cut" x="160.50" y="850.50" width="133.00" height="5.25"/>
+<rect class="beyond" x="160.50" y="731.50" width="133.00" height="119.00"/>
+<line class="beyond" x1="171.00" y1="850.50" x2="171.00" y2="731.50"/>
+<rect class="cut" x="171.00" y="845.25" width="122.50" height="5.25"/>
+<rect class="maple" x="160.50" y="845.25" width="10.50" height="5.25"/>
+<rect class="cut" x="172.75" y="731.50" width="24.50" height="5.25"/>
+<rect class="cut" x="263.75" y="731.50" width="29.75" height="5.25"/>
+<rect class="cut" x="288.25" y="820.75" width="5.25" height="24.50"/>
+<rect class="cut" x="288.25" y="736.75" width="5.25" height="24.50"/>
+<rect class="beyond2" x="288.25" y="761.25" width="5.25" height="59.50"/>
+<rect class="back" x="286.50" y="735.00" width="1.75" height="112.00"/>
+<rect class="beyond" x="160.50" y="355.25" width="133.00" height="376.25"/>
+<line class="beyond" x1="171.00" y1="731.50" x2="171.00" y2="355.25"/>
+<rect class="cut" x="171.00" y="726.25" width="122.50" height="5.25"/>
+<rect class="maple" x="160.50" y="726.25" width="10.50" height="5.25"/>
+<rect class="cut" x="171.00" y="355.25" width="122.50" height="5.25"/>
+<rect class="maple" x="160.50" y="355.25" width="10.50" height="5.25"/>
+<rect class="cut" x="288.25" y="701.75" width="5.25" height="24.50"/>
+<rect class="cut" x="288.25" y="360.50" width="5.25" height="24.50"/>
+<rect class="beyond2" x="288.25" y="385.00" width="5.25" height="316.75"/>
+<rect class="back" x="286.50" y="358.75" width="1.75" height="369.25"/>
+<rect class="front" x="167.50" y="788.81" width="5.25" height="55.56"/>
+<rect class="beyond" x="174.50" y="795.11" width="110.25" height="42.96"/>
+<rect class="front" x="167.50" y="732.38" width="5.25" height="55.56"/>
+<rect class="beyond" x="174.50" y="738.68" width="110.25" height="42.96"/>
+<rect class="front" x="167.50" y="361.38" width="5.25" height="364.00"/>
+<rect class="cut" x="183.25" y="543.38" width="101.50" height="5.25"/>
+<rect class="maple" x="172.75" y="543.38" width="10.50" height="5.25"/>
+<rect class="beyond" x="160.50" y="133.00" width="131.25" height="222.25"/>
+<line class="beyond" x1="171.00" y1="355.25" x2="171.00" y2="133.00"/>
+<rect class="cut" x="171.00" y="133.00" width="120.75" height="5.25"/>
+<rect class="maple" x="160.50" y="133.00" width="10.50" height="5.25"/>
+<rect class="back" x="291.75" y="133.00" width="1.75" height="222.25"/>
+<rect class="front" x="167.50" y="139.12" width="5.25" height="215.25"/>
+<rect class="cut" x="183.25" y="244.12" width="106.75" height="5.25"/>
+<rect class="maple" x="172.75" y="244.12" width="10.50" height="5.25"/>
+<polyline class="lead" points="216.50,357.88 216.50,316.75 230.50,316.75"/>
+<circle class="dot" cx="216.50" cy="357.88" r="2.2"/>
+<text class="lb3" x="234.50" y="320.75" text-anchor="start">box 2 top = the 75" line (box 3 has no bottom)</text>
+<polyline class="lead" points="184.65,734.12 188.50,773.50 202.50,773.50"/>
+<circle class="dot" cx="184.65" cy="734.12" r="2.2"/>
+<text class="lb3" x="206.50" y="777.50" text-anchor="start">box 1 front stretcher</text>
+<polyline class="lead" points="216.50,728.88 216.50,663.25 230.50,663.25"/>
+<circle class="dot" cx="216.50" cy="728.88" r="2.2"/>
+<text class="lb3" x="234.50" y="667.25" text-anchor="start">door box bottom = the 22" line</text>
+<polyline class="lead" points="216.50,546.00 216.50,513.62 230.50,513.62"/>
+<circle class="dot" cx="216.50" cy="546.00" r="2.2"/>
+<text class="lb3" x="234.50" y="517.62" text-anchor="start">adj. shelf (optional), 16" deep</text>
+<polyline class="lead" points="216.50,246.75 216.50,214.38 230.50,214.38"/>
+<circle class="dot" cx="216.50" cy="246.75" r="2.2"/>
+<text class="lb3" x="234.50" y="218.38" text-anchor="start">adj. shelf (optional)</text>
+<polyline class="lead" points="170.12,530.25 136.00,509.25 122.00,509.25"/>
+<circle class="dot" cx="170.12" cy="530.25" r="2.2"/>
+<text class="lb3" x="118.00" y="513.25" text-anchor="end">door, 1" behind edges</text>
+<polyline class="lead" points="170.12,817.25 136.00,869.75 122.00,869.75"/>
+<circle class="dot" cx="170.12" cy="817.25" r="2.2"/>
+<text class="lb3" x="118.00" y="873.75" text-anchor="end">drawer front</text>
+<polyline class="lead" points="165.75,728.88 136.00,694.75 122.00,694.75"/>
+<circle class="dot" cx="165.75" cy="728.88" r="2.2"/>
+<text class="lb3" x="118.00" y="698.75" text-anchor="end">maple 1×2</text>
+<polyline class="lead" points="290.88,600.25 317.30,642.25 331.30,642.25"/>
+<circle class="dot" cx="290.88" cy="600.25" r="2.2"/>
+<text class="lb3" x="335.30" y="646.25" text-anchor="start">side stiles 3/4 × 3-1/2</text>
+<polyline class="lead" points="292.62,250.25 317.30,222.25 331.30,222.25"/>
+<circle class="dot" cx="292.62" cy="250.25" r="2.2"/>
+<text class="lb3" x="335.30" y="226.25" text-anchor="start">1/4" back, applied</text>
+<polyline class="lead" points="287.38,544.25 317.30,554.75 331.30,554.75"/>
+<circle class="dot" cx="287.38" cy="544.25" r="2.2"/>
+<text class="lb3" x="335.30" y="558.75" text-anchor="start">1/4" back, inset 3/4"</text>
+<polyline class="lead" points="279.50,734.12 317.30,756.70 331.30,756.70"/>
+<circle class="dot" cx="279.50" cy="734.12" r="2.2"/>
+<text class="lb3" x="335.30" y="760.70" text-anchor="start">drawer box rear stretcher</text>
+<polyline class="lead" points="290.88,378.00 317.30,381.50 331.30,381.50"/>
+<circle class="dot" cx="290.88" cy="378.00" r="2.2"/>
+<text class="lb3" x="335.30" y="385.50" text-anchor="start">box 2 top rail</text>
+<polyline class="lead" points="290.88,351.75 317.30,334.25 331.30,334.25"/>
+<circle class="dot" cx="290.88" cy="351.75" r="2.2"/>
+<text class="lb3" x="335.30" y="338.25" text-anchor="start">box 3 back sits on box 2 top</text>
+<polyline class="lead" points="290.88,833.00 317.30,806.75 331.30,806.75"/>
+<circle class="dot" cx="290.88" cy="833.00" r="2.2"/>
+<text class="lb3" x="335.30" y="810.75" text-anchor="start">bottom rail</text>
+<polyline class="lead" points="290.88,712.25 317.30,701.05 331.30,701.05"/>
+<circle class="dot" cx="290.88" cy="712.25" r="2.2"/>
+<text class="lb3" x="335.30" y="705.05" text-anchor="start">door box bottom rail</text>
+<text class="lb2" x="311.70" y="446.25" text-anchor="middle" transform="rotate(-90 311.70 446.25)">WALL</text>
+<text class="lb3" x="237.50" y="870.45" text-anchor="middle">BASE FRAME</text>
+<circle class="bub" cx="287.90" cy="733.25" r="26"/>
+<text class="bubt" x="262.70" y="713.30" text-anchor="middle">1</text>
+<line class="ext" x1="160.50" y1="880.25" x2="160.50" y2="926.25"/>
+<line class="ext" x1="181.50" y1="880.25" x2="181.50" y2="926.25"/>
+<line class="dim" x1="160.50" y1="922.25" x2="181.50" y2="922.25"/>
+<line class="tick" x1="156.50" y1="926.25" x2="164.50" y2="918.25"/>
+<line class="tick" x1="177.50" y1="926.25" x2="185.50" y2="918.25"/>
+<text class="dt" x="171.00" y="917.25" text-anchor="middle">3"</text>
+<line class="ext" x1="181.50" y1="880.25" x2="181.50" y2="926.25"/>
+<line class="ext" x1="293.50" y1="880.25" x2="293.50" y2="926.25"/>
+<line class="dim" x1="181.50" y1="922.25" x2="293.50" y2="922.25"/>
+<line class="tick" x1="177.50" y1="926.25" x2="185.50" y2="918.25"/>
+<line class="tick" x1="289.50" y1="926.25" x2="297.50" y2="918.25"/>
+<text class="dt" x="237.50" y="917.25" text-anchor="middle">16" FRAME</text>
+<line class="ext" x1="160.50" y1="133.00" x2="160.50" y2="101.00"/>
+<line class="ext" x1="293.50" y1="133.00" x2="293.50" y2="101.00"/>
+<line class="dim" x1="160.50" y1="105.00" x2="293.50" y2="105.00"/>
+<line class="tick" x1="156.50" y1="109.00" x2="164.50" y2="101.00"/>
+<line class="tick" x1="289.50" y1="109.00" x2="297.50" y2="101.00"/>
+<text class="dt" x="227.00" y="100.00" text-anchor="middle">19" CARCASS</text>
+<line class="ext" x1="159.80" y1="850.50" x2="111.00" y2="850.50"/>
+<line class="ext" x1="159.80" y1="731.50" x2="111.00" y2="731.50"/>
+<line class="dim" x1="115.00" y1="850.50" x2="115.00" y2="731.50"/>
+<line class="tick" x1="111.00" y1="854.50" x2="119.00" y2="846.50"/>
+<line class="tick" x1="111.00" y1="735.50" x2="119.00" y2="727.50"/>
+<text class="dt" x="109.00" y="795.00" text-anchor="end">17"</text>
+<line class="ext" x1="159.80" y1="731.50" x2="111.00" y2="731.50"/>
+<line class="ext" x1="159.80" y1="355.25" x2="111.00" y2="355.25"/>
+<line class="dim" x1="115.00" y1="731.50" x2="115.00" y2="355.25"/>
+<line class="tick" x1="111.00" y1="735.50" x2="119.00" y2="727.50"/>
+<line class="tick" x1="111.00" y1="359.25" x2="119.00" y2="351.25"/>
+<text class="dt" x="109.00" y="547.38" text-anchor="end">53-3/4"</text>
+<line class="ext" x1="159.80" y1="355.25" x2="111.00" y2="355.25"/>
+<line class="ext" x1="159.80" y1="133.00" x2="111.00" y2="133.00"/>
+<line class="dim" x1="115.00" y1="355.25" x2="115.00" y2="133.00"/>
+<line class="tick" x1="111.00" y1="359.25" x2="119.00" y2="351.25"/>
+<line class="tick" x1="111.00" y1="137.00" x2="119.00" y2="129.00"/>
+<text class="dt" x="109.00" y="248.12" text-anchor="end">31-3/4"</text></svg></div>
+<div><h3>Detail 1 — braced top of box 1 under box 2 (4× scale)</h3><svg class="bp" id="det1" viewBox="0 0 476 446" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Detail 1: braced top of the left drawer box with the door box sitting on it"><rect class="wallh" x="240.00" y="40.00" width="36.00" height="336.00"/>
+<line class="wall" x1="240.00" y1="376.00" x2="240.00" y2="40.00"/>
+<rect class="beyond" x="60.00" y="40.00" width="180.00" height="336.00"/>
+<rect class="cut" x="112.50" y="200.50" width="127.50" height="22.50"/>
+<rect class="dado" x="210.00" y="215.50" width="7.50" height="7.50"/>
+<rect class="back" x="210.00" y="217.38" width="7.50" height="158.62"/>
+<rect class="cut" x="217.50" y="223.00" width="22.50" height="105.00"/>
+<rect class="beyond2" x="217.50" y="328.00" width="22.50" height="48.00"/>
+<rect class="cut" x="60.00" y="178.00" width="180.00" height="22.50"/>
+<rect class="dado" x="210.00" y="178.00" width="7.50" height="7.50"/>
+<rect class="back" x="210.00" y="40.00" width="7.50" height="143.63"/>
+<rect class="cut" x="217.50" y="73.00" width="22.50" height="105.00"/>
+<rect class="beyond2" x="217.50" y="40.00" width="22.50" height="33.00"/>
+<polyline class="lead" points="135.00,211.75 69.00,247.00 83.00,247.00"/>
+<circle class="dot" cx="135.00" cy="211.75" r="2.2"/>
+<text class="lb3" x="87.00" y="251.00" text-anchor="start">BOX 1 REAR STRETCHER</text>
+<text class="lb3" x="87.00" y="266.00" text-anchor="start">3/4" × 4-1/4", braced top</text>
+<polyline class="lead" points="105.00,189.25 105.00,146.50 119.00,146.50"/>
+<circle class="dot" cx="105.00" cy="189.25" r="2.2"/>
+<text class="lb3" x="123.00" y="150.50" text-anchor="start">BOX 2 BOTTOM 3/4" (22" line)</text>
+<polyline class="lead" points="213.75,220.00 177.00,310.00 163.00,310.00"/>
+<circle class="dot" cx="213.75" cy="220.00" r="2.2"/>
+<text class="lb3" x="159.00" y="314.00" text-anchor="end">1/4" × 1/4" dado</text>
+<polyline class="lead" points="213.75,340.00 177.00,349.00 163.00,349.00"/>
+<circle class="dot" cx="213.75" cy="340.00" r="2.2"/>
+<text class="lb3" x="159.00" y="353.00" text-anchor="end">box 1 back</text>
+<polyline class="lead" points="213.75,82.00 177.00,65.50 163.00,65.50"/>
+<circle class="dot" cx="213.75" cy="82.00" r="2.2"/>
+<text class="lb3" x="159.00" y="69.50" text-anchor="end">box 2 back</text>
+<polyline class="lead" points="228.75,275.50 282.00,292.00 296.00,292.00"/>
+<circle class="dot" cx="228.75" cy="275.50" r="2.2"/>
+<text class="lb3" x="300.00" y="296.00" text-anchor="start">box 1 top rail</text>
+<polyline class="lead" points="228.75,106.00 282.00,64.00 296.00,64.00"/>
+<circle class="dot" cx="228.75" cy="106.00" r="2.2"/>
+<text class="lb3" x="300.00" y="68.00" text-anchor="start">box 2 bottom rail</text>
+<line class="dim" x1="217.50" y1="361.00" x2="240.00" y2="361.00"/>
+<line class="tick" x1="213.50" y1="365.00" x2="221.50" y2="357.00"/>
+<line class="tick" x1="236.00" y1="365.00" x2="244.00" y2="357.00"/>
+<text class="dt" x="228.75" y="377.00" text-anchor="middle">3/4" inset</text>
+<text class="lb2" x="288.00" y="188.50" text-anchor="start">WALL</text></svg><p>The drawer boxes 1 and 4 each have another box sitting on them, so they get a braced top instead of a full top. That's a front stretcher set 1-3/4" back behind the drawer fronts, and a 4-1/4" rear stretcher with the back dado. The box above brings its own bottom, which forms the 22" line, so no 3/4" ply is doubled. Both boxes have their 1/4" back set 3/4" in, in a dado, with your rails behind it.</p>
+<h3 style="margin-top:22px">Detail 3 — plan at the left | middle joint (4× scale)</h3><svg class="bp" id="det3" viewBox="0 0 522 418" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Detail 3: plan at the joint between the left and middle columns"><rect class="cut" x="282.00" y="153.00" width="22.50" height="225.00"/>
+<rect class="maple" x="282.00" y="108.00" width="22.50" height="45.00"/>
+<rect class="front" x="150.00" y="138.00" width="128.25" height="22.50"/>
+<rect class="front" x="308.25" y="138.00" width="123.75" height="22.50"/>
+<rect class="cut" x="259.50" y="160.50" width="22.50" height="217.50"/>
+<line class="dim" x1="150.00" y1="108.00" x2="432.00" y2="108.00"/>
+<text class="lb3" x="210.00" y="153.25" text-anchor="middle">LEFT DRAWER</text>
+<text class="lb3" x="372.00" y="153.25" text-anchor="middle">MIDDLE DRAWER</text>
+<polyline class="lead" points="293.25,130.50 366.00,264.00 380.00,264.00"/>
+<circle class="dot" cx="293.25" cy="130.50" r="2.2"/>
+<text class="lb3" x="384.00" y="268.00" text-anchor="start">middle box side,</text>
+<text class="lb3" x="384.00" y="283.00" text-anchor="start">maple edge shows</text>
+<polyline class="lead" points="270.75,273.00 204.00,306.00 190.00,306.00"/>
+<circle class="dot" cx="270.75" cy="273.00" r="2.2"/>
+<text class="lb3" x="186.00" y="310.00" text-anchor="end">left box wall,</text>
+<text class="lb3" x="186.00" y="325.00" text-anchor="end">set back 1-3/4"</text>
+<line class="dim" x1="278.25" y1="72.00" x2="282.00" y2="72.00"/>
+<line class="tick" x1="274.25" y1="76.00" x2="282.25" y2="68.00"/>
+<line class="tick" x1="278.00" y1="76.00" x2="286.00" y2="68.00"/>
+<line class="dim" x1="304.50" y1="72.00" x2="308.25" y2="72.00"/>
+<line class="tick" x1="300.50" y1="76.00" x2="308.50" y2="68.00"/>
+<line class="tick" x1="304.25" y1="76.00" x2="312.25" y2="68.00"/>
+<text class="dt" x="294.00" y="62.50" text-anchor="middle">1/8" reveals</text>
+<line class="ext" x1="150.00" y1="138.00" x2="282.00" y2="138.00"/>
+<line class="ext" x1="304.50" y1="138.00" x2="432.00" y2="138.00"/>
+<line class="dim" x1="439.50" y1="138.00" x2="439.50" y2="108.00"/>
+<line class="tick" x1="435.50" y1="142.00" x2="443.50" y2="134.00"/>
+<line class="tick" x1="435.50" y1="112.00" x2="443.50" y2="104.00"/>
+<text class="dt" x="445.50" y="127.00" text-anchor="start">1" proud</text>
+<text class="lb2" x="156.00" y="63.00" text-anchor="start">FACE</text></svg><p>Seen from above at drawer height. The middle box is the "whole" box: both of its side edges show. The left box's right wall is set 1-3/4" back, so the left fronts run over it and stop 1/8" from the middle box's maple edge. The right column joins the middle the same way, mirrored. Each joint shows one 3/4" maple edge, with no doubled strip.</p>
+<h3 style="margin-top:22px">Detail 2 — front edge, typical (4× scale)</h3><svg class="bp" id="det2" viewBox="0 0 362 214" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Detail 2: maple 1x2 front edge on a plywood panel"><rect class="cut" x="121.00" y="83.50" width="171.00" height="22.50"/>
+<rect class="maple" x="76.00" y="83.50" width="45.00" height="22.50"/>
+<path class="brk" d="M292.0,71.5 l0,10 l-6,6 l12,6 l-6,6 l0,10"/>
+<line class="dim" x1="76.00" y1="61.00" x2="121.00" y2="61.00"/>
+<line class="tick" x1="72.00" y1="65.00" x2="80.00" y2="57.00"/>
+<line class="tick" x1="117.00" y1="65.00" x2="125.00" y2="57.00"/>
+<text class="dt" x="98.50" y="55.00" text-anchor="middle">1-1/2"</text>
+<text class="lb3" x="98.50" y="99.00" text-anchor="middle">MAPLE</text>
+<line class="dim" x1="121.00" y1="61.00" x2="292.00" y2="61.00"/>
+<line class="tick" x1="117.00" y1="65.00" x2="125.00" y2="57.00"/>
+<line class="tick" x1="288.00" y1="65.00" x2="296.00" y2="57.00"/>
+<text class="dt" x="206.50" y="55.00" text-anchor="middle">ply = panel depth − 1-1/2"</text>
+<line class="dim" x1="58.00" y1="106.00" x2="58.00" y2="83.50"/>
+<line class="tick" x1="54.00" y1="110.00" x2="62.00" y2="102.00"/>
+<line class="tick" x1="54.00" y1="87.50" x2="62.00" y2="79.50"/>
+<text class="dt" x="52.00" y="98.75" text-anchor="end">3/4"</text>
+<text class="lb2" x="98.50" y="122.50" text-anchor="middle">FRONT</text>
+<line class="ext" x1="76.00" y1="110.50" x2="76.00" y2="116.50"/>
+<text class="lb3" x="205.00" y="99.00" text-anchor="middle">3/4" PLY</text>
+<text class="lb3" x="184.00" y="140.50" text-anchor="middle">glue the 1×2 on, then flush-trim both faces to the ply</text></svg><p>Every carcass and shelf panel gets a solid maple 1×2 (3/4" × 1-1/2") glued to its front edge, so the ply is 1-1/2" shallower than the panel. Shown in tan on the drawings.</p></div>
+</div></div>
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+.card{border:1.5px solid var(--ink);padding:16px 18px;background:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--acc);font-weight:600}td.n{text-align:right;white-space:nowrap}
+ul{margin:0;padding-left:1.1em}li{margin-bottom:7px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}dt{color:var(--acc)}dd{margin:0}
+</style>
+<div class="band" style="padding-top:0"><div class="cols">
+<div class="card"><h2>Title block</h2><dl>
+<dt>Drawing</dt><dd>Elevation, Section A-A, Details 1–3, A-1 (south wall), rev. D Japandi</dd>
+<dt>Units</dt><dd>Inches, AGL = above finished floor</dd>
+<dt>Construction</dt><dd>8 frameless boxes, 3/4" ply with maple 1×2 face edges; slab fronts set 1" behind the maple frame</dd>
+<dt>Reveals</dt><dd>1/8" around and between all fronts</dd>
+<dt>Date</dt><dd>Dec 20, 2026</dd></dl></div>
+<div class="card"><h2>1 · Left drawer box — 31 × 17 × 19, braced top</h2><table class="stack"><thead><tr><th>Part</th><th>Qty</th><th>Finished</th><th>Ply cut size</th></tr></thead><tbody>
+<tr><td>Left side, 3/4"</td><td class="n">1</td><td class="n">17 × 19</td><td class="n">17 × 17-1/2</td></tr>
+<tr><td>Bottom, 3/4"</td><td class="n">1</td><td class="n">30-1/4 × 19</td><td class="n">30-1/4 × 17-1/2</td></tr>
+<tr><td>Right wall, set back 1-3/4"</td><td class="n">1</td><td class="n">15-1/2 × 17-1/4</td><td class="n">same, no maple</td></tr>
+<tr><td>Front / rear stretcher</td><td class="n">1 / 1</td><td class="n">30-1/4 × 3-1/2 / 4-1/4</td><td class="n">same, no maple</td></tr>
+<tr><td>Back, 1/4" (in dado)</td><td class="n">1</td><td class="n">29-15/16 × 15-15/16</td><td class="n">same</td></tr>
+<tr><td>Wall rails / stiles (yours)</td><td class="n">2 / 2</td><td class="n">29-1/2 / 8-1/2 × 3-1/2</td><td class="n">same</td></tr>
+</tbody></table></div>
+<div class="card"><h2>2 · Left door box — 31 × 53-3/4 × 19, full top and bottom</h2><table class="stack"><thead><tr><th>Part</th><th>Qty</th><th>Finished</th><th>Ply cut size</th></tr></thead><tbody>
+<tr><td>Left side, 3/4"</td><td class="n">1</td><td class="n">53-3/4 × 19</td><td class="n">53-3/4 × 17-1/2</td></tr>
+<tr><td>Bottom, 3/4" (the 22" line)</td><td class="n">1</td><td class="n">30-1/4 × 19</td><td class="n">30-1/4 × 17-1/2</td></tr>
+<tr><td>Top, 3/4" (the 75" line)</td><td class="n">1</td><td class="n">30-1/4 × 19</td><td class="n">30-1/4 × 17-1/2</td></tr>
+<tr><td>Right wall, set back 1-3/4"</td><td class="n">1</td><td class="n">52-1/4 × 17-1/4</td><td class="n">same, no maple</td></tr>
+<tr><td>Adjustable shelf, optional</td><td class="n">1</td><td class="n">29-3/8 × 16</td><td class="n">29-3/8 × 14-1/2</td></tr>
+<tr><td>Back, 1/4" (in dado)</td><td class="n">1</td><td class="n">29-15/16 × 52-11/16</td><td class="n">same</td></tr>
+<tr><td>Wall rails / stiles (yours)</td><td class="n">2 / 2</td><td class="n">29-1/2 / 45-1/4 × 3-1/2</td><td class="n">same</td></tr>
+</tbody></table></div>
+<div class="card"><h2>3 · Left upper — 31 × 31-3/4 × 19, bottomless</h2><table class="stack"><thead><tr><th>Part</th><th>Qty</th><th>Finished</th><th>Ply cut size</th></tr></thead><tbody>
+<tr><td>Left side, 3/4"</td><td class="n">1</td><td class="n">31-3/4 × 18-3/4</td><td class="n">31-3/4 × 17-1/4</td></tr>
+<tr><td>Top, 3/4"</td><td class="n">1</td><td class="n">30-1/4 × 18-3/4</td><td class="n">30-1/4 × 17-1/4</td></tr>
+<tr><td>Right wall, set back 1-3/4"</td><td class="n">1</td><td class="n">31 × 17</td><td class="n">same, no maple</td></tr>
+<tr><td>Adjustable shelf, optional</td><td class="n">1</td><td class="n">29-3/8 × 16-3/4</td><td class="n">29-3/8 × 15-1/4</td></tr>
+<tr><td>Back, 1/4" (applied)</td><td class="n">1</td><td class="n">31 × 31-3/4</td><td class="n">same</td></tr>
+</tbody></table></div>
+<div class="card"><h2>4 · Middle drawer box — 31 × 17 × 19, braced top</h2><table class="stack"><thead><tr><th>Part</th><th>Qty</th><th>Finished</th><th>Ply cut size</th></tr></thead><tbody>
+<tr><td>Side, 3/4"</td><td class="n">2</td><td class="n">17 × 19</td><td class="n">17 × 17-1/2</td></tr>
+<tr><td>Bottom, 3/4"</td><td class="n">1</td><td class="n">29-1/2 × 19</td><td class="n">29-1/2 × 17-1/2</td></tr>
+<tr><td>Front / rear stretcher</td><td class="n">1 / 1</td><td class="n">29-1/2 × 3-1/2 / 4-1/4</td><td class="n">same, no maple</td></tr>
+<tr><td>Back, 1/4" (in dado)</td><td class="n">1</td><td class="n">29-15/16 × 15-15/16</td><td class="n">same</td></tr>
+<tr><td>Wall rails / stiles (yours)</td><td class="n">2 / 2</td><td class="n">29-1/2 / 8-1/2 × 3-1/2</td><td class="n">same</td></tr>
+</tbody></table></div>
+<div class="card"><h2>5 · Middle open box — 31 × 53-3/4 × 19, own bottom, full top</h2><table class="stack"><thead><tr><th>Part</th><th>Qty</th><th>Finished</th><th>Ply cut size</th></tr></thead><tbody>
+<tr><td>Side, 3/4"</td><td class="n">2</td><td class="n">53-3/4 × 19</td><td class="n">53-3/4 × 17-1/2</td></tr>
+<tr><td>Bottom, 3/4" (the 22" line)</td><td class="n">1</td><td class="n">29-1/2 × 19</td><td class="n">29-1/2 × 17-1/2</td></tr>
+<tr><td>Top, 3/4" (the 75" line)</td><td class="n">1</td><td class="n">29-1/2 × 19</td><td class="n">29-1/2 × 17-1/2</td></tr>
+<tr><td>Adjustable shelf, 3/4" (set back 1")</td><td class="n">2</td><td class="n">29-3/8 × 16-3/4</td><td class="n">29-3/8 × 15-1/4</td></tr>
+<tr><td>Back, 1/4" (in dado)</td><td class="n">1</td><td class="n">29-15/16 × 52-11/16</td><td class="n">same</td></tr>
+<tr><td>Wall rails / stiles (yours)</td><td class="n">2 / 2</td><td class="n">29-1/2 / 45-1/4 × 3-1/2</td><td class="n">same</td></tr>
+</tbody></table></div>
+<div class="card"><h2>6 · Middle upper — 31 × 31-3/4 × 19, bottomless</h2><table class="stack"><thead><tr><th>Part</th><th>Qty</th><th>Finished</th><th>Ply cut size</th></tr></thead><tbody>
+<tr><td>Side, 3/4"</td><td class="n">2</td><td class="n">31-3/4 × 18-3/4</td><td class="n">31-3/4 × 17-1/4</td></tr>
+<tr><td>Top, 3/4"</td><td class="n">1</td><td class="n">29-1/2 × 18-3/4</td><td class="n">29-1/2 × 17-1/4</td></tr>
+<tr><td>Adjustable shelf, 3/4" (set back 1")</td><td class="n">1</td><td class="n">29-3/8 × 17-1/2</td><td class="n">29-3/8 × 16</td></tr>
+<tr><td>Back, 1/4" (applied)</td><td class="n">1</td><td class="n">31 × 31-3/4</td><td class="n">same</td></tr>
+</tbody></table></div>
+<div class="card"><h2>7 · Right base — 31 × 17-3/4 × 19, full top, bench on it</h2><table class="stack"><thead><tr><th>Part</th><th>Qty</th><th>Finished</th><th>Ply cut size</th></tr></thead><tbody>
+<tr><td>Right side, 3/4"</td><td class="n">1</td><td class="n">17-3/4 × 19</td><td class="n">17-3/4 × 17-1/2</td></tr>
+<tr><td>Top and bottom, 3/4" (top = the 22" line)</td><td class="n">2</td><td class="n">30-1/4 × 19</td><td class="n">30-1/4 × 17-1/2</td></tr>
+<tr><td>Left wall, set back 1-3/4"</td><td class="n">1</td><td class="n">16-1/4 × 17-1/4</td><td class="n">same, no maple</td></tr>
+<tr><td>Back, 1/4" (in dado)</td><td class="n">1</td><td class="n">29-15/16 × 16-11/16</td><td class="n">same</td></tr>
+<tr><td>Wall rails / stiles (yours)</td><td class="n">2 / 2</td><td class="n">29-1/2 / 9-1/4 × 3-1/2</td><td class="n">same</td></tr>
+<tr><td>Butcher block seat</td><td class="n">1</td><td class="n">31 × 19 × 1-1/2</td><td class="n">—</td></tr>
+</tbody></table></div>
+<div class="card"><h2>8 · Right upper — 31 × 32-1/2 × 19, wall-hung</h2><table class="stack"><thead><tr><th>Part</th><th>Qty</th><th>Finished</th><th>Ply cut size</th></tr></thead><tbody>
+<tr><td>Right side, 3/4"</td><td class="n">1</td><td class="n">32-1/2 × 19</td><td class="n">32-1/2 × 17-1/2</td></tr>
+<tr><td>Top and bottom, 3/4" (bottom = the 75" line)</td><td class="n">2</td><td class="n">30-1/4 × 19</td><td class="n">30-1/4 × 17-1/2</td></tr>
+<tr><td>Left wall, set back 1-3/4"</td><td class="n">1</td><td class="n">31 × 17-1/4</td><td class="n">same, no maple</td></tr>
+<tr><td>Adjustable shelf, optional</td><td class="n">1</td><td class="n">29-3/8 × 16</td><td class="n">29-3/8 × 14-1/2</td></tr>
+<tr><td>Back, 1/4" (in dado)</td><td class="n">1</td><td class="n">29-15/16 × 31-7/16</td><td class="n">same</td></tr>
+<tr><td>Wall rails / stiles (yours)</td><td class="n">2 / 2</td><td class="n">29-1/2 / 24 × 3-1/2</td><td class="n">same</td></tr>
+</tbody></table></div>
+<div class="card"><h2>Fronts schedule</h2><table class="stack"><thead><tr><th>Item</th><th>Qty</th><th>W × H</th></tr></thead><tbody>
+<tr><td>Drawer front, left and right columns</td><td class="n">4</td><td class="n">30 × 7-15/16</td></tr>
+<tr><td>Drawer front, middle column</td><td class="n">2</td><td class="n">29-1/4 × 7-15/16</td></tr>
+<tr><td>Slab door, left lower</td><td class="n">2</td><td class="n">14-15/16 × 52</td></tr>
+<tr><td>Slab door, left upper and right upper</td><td class="n">4</td><td class="n">14-15/16 × 30-3/4</td></tr>
+<tr><td>Drawer box, 1/2" (16" slides)</td><td class="n">6</td><td class="n">28-1/2 W × 16 D × 6-1/2 H</td></tr>
+<tr><td>Ply cap over frame</td><td class="n">1</td><td class="n">93 × 19 × 3/4</td></tr>
+</tbody></table></div>
+<div class="card"><h2>Maple 1×2 edging</h2><table class="stack"><thead><tr><th>Edge for</th><th>Qty</th><th>Length</th></tr></thead><tbody>
+<tr><td>Sides of boxes 2 and 5</td><td class="n">3</td><td class="n">53-3/4</td></tr>
+<tr><td>Upper sides (boxes 3, 6, 8)</td><td class="n">4</td><td class="n">31-3/4 or 32-1/2</td></tr>
+<tr><td>Left and right tops/bottoms (boxes 1, 2, 3, 7, 8)</td><td class="n">8</td><td class="n">30-1/4</td></tr>
+<tr><td>Middle tops/bottoms (boxes 4, 5, 6)</td><td class="n">4</td><td class="n">29-1/2</td></tr>
+<tr><td>Adjustable shelves (3 open + 3 optional)</td><td class="n">6</td><td class="n">29-3/8</td></tr>
+<tr><td>Drawer box sides; right base side</td><td class="n">4</td><td class="n">17 or 17-3/4</td></tr>
+<tr><td><b>Total</b></td><td class="n">29</td><td class="n">about 75 ft (67 ft without the optional shelves)</td></tr>
+<tr><td><b>Buy</b></td><td class="n"></td><td class="n">11 × 8 ft, or 7 × 12 ft</td></tr>
+</tbody></table></div>
+<div class="card" style="grid-column:1/-1"><h2>Notes and assumptions</h2><ul>
+<li><b>Same look as the north wall:</b> every box is 3/4" ply with a maple 1×2 on its front edges. The maple frame stands 1" proud of the slab doors, drawer fronts and adjustable shelves. The fronts have finger-groove pulls, and their grain runs continuously from one sheet.</li>
+<li><b>Eight boxes (numbered on the elevation):</b> the left column is a drawer box (1), a door box (2) and an upper door box (3). The middle column is a drawer box (4), an open-shelf box (5) and an upper open box (6). The right column is the base under the bench (7) and a wall-hung upper (8). The middle boxes are the "whole" boxes, with both side edges showing. The left and right boxes have their inner walls set 1-3/4" back behind their own fronts, so each column joint shows a single 3/4" maple edge (Detail 3).</li>
+<li><b>Two continuous lines, no doubled ply:</b> at 21-1/4"–22", the line is the bottoms of boxes 2 and 5 plus the full top of box 7. At 74-1/4"–75", it's the full tops of boxes 2 and 5 plus the bottom of box 8. The drawer boxes 1 and 4 have braced tops (a front stretcher set back behind the drawer fronts, and a rear stretcher with the back dado). The uppers 3 and 6 have no bottoms and stand on the tops of boxes 2 and 5. The right base (7) has a plain full top under the bench.</li>
+<li><b>Backs and wall rails:</b> boxes 1, 2, 4, 5, 7 and the wall-hung 8 have a 1/4" back in a 1/4" × 1/4" dado 3/4" from the rear edge, with your rails and stiles in the recess behind it. Hang the right upper box through its top rail into the studs. The left and middle uppers (3 and 6) sit on the boxes below and have plain backs applied to their rear edges.</li>
+<li><b>Bench:</b> the right base box has no stretchers. Its top is a plain full 3/4" top whose maple edge stands 1" proud of the drawer fronts, like the rest of the frame. The 31" × 19" butcher block sits on that top. The seat is at 23-1/2" AGL, with 50-3/4" clear up to the upper box.</li>
+<li><b>Hinges and slides:</b> use full-inset hinges with the mounting plates 1" farther back than standard (about 62 mm instead of 37 mm). With the fronts set 1" back and the back inset 3/4", the drawers have 16-1/4" of clear depth, so use 16" side-mount slides and check their minimum depth.</li>
+<li><b>Optional shelves:</b> one adjustable shelf is drawn (hidden) behind each set of doors. Leave them out if you don't want them; the maple total drops to about 67 ft.</li>
+<li><b>Install order:</b> set the drawer boxes and the right base on the ply cap, stack the door box and the open box on them, then add the uppers. Splitting the columns into eight boxes keeps every box light and easy to carry. Build the three uppers about 1/2" short and scribe them to the ceiling.</li>
+<li>Door swing marks follow the standard convention: the dashed lines point to the hinge side. Dashed outlines are hidden parts. The circled A marks show where Section A-A is cut.</li>
+</ul></div>
+</div></div>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--acc)}}</style>
+</body></html>

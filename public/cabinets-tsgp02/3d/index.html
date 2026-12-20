@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Built-ins 3D</title>
+<meta name="claude:search" content="An interactive 3D blueprint viewer for the cabinet carcasses of a two-wall built-in: the north wall's door carcass, dresser and open shelving, and the south wall's six boxes with drawers, doors, open shelving and a butcher-block bench. Rotate, zoom, explode the parts apart, toggle the fronts and backs, and tap any panel for its name and cut size. White linework on blueprint blue with maple edges in tan; like an exploded-view assembly drawing.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a shop assembly drawing you can turn in your hands — exact, quiet.
+   IDEA: the north-wall blueprint sheet lifted into 3D, like an exploded-view assembly diagram.
+   PICTURE: the live 3D carcass, white edges on blueprint blue, maple edges tan, yellow dimension strings.
+   COLOUR and TYPE: blueprint blue, white linework, yellow dims, maple tan; IBM Plex Sans Condensed.
+   LAYOUT: title, carcass tabs, the viewer with view/explode controls, parts list beside (below on phones). */
+:root{color-scheme:dark;--bg:#0f3d6e;--bg2:#0b3160;--ink:#eaf2ff;--mute:#b8cbe6;--acc:#ffd84a;--maple:#d8b77a;--rule:rgba(234,242,255,.22);--line:rgba(234,242,255,.55)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Condensed",Arial Narrow,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:56px 56px}
+.band{padding:clamp(16px,2.6vw,30px) max(4vw,14px);max-width:1320px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mute);margin:0}
+button{font:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true],button.on{background:var(--acc);color:var(--bg2);border-color:var(--acc);font-weight:700}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+#walls button{font-weight:700;letter-spacing:.02em}#walls button.on{background:var(--ink);color:var(--bg2);border-color:var(--ink)}
+#tabs{margin-top:10px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.view{position:relative;border:2px solid var(--ink);background:var(--bg2);height:min(72vh,700px);min-height:380px;overflow:hidden;touch-action:none;cursor:grab}
+.view.drag{cursor:grabbing}
+.view canvas{display:block;width:100%;height:100%}
+.lab{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:700;color:var(--acc);white-space:nowrap;pointer-events:none;text-shadow:0 0 3px var(--bg2),0 0 3px var(--bg2),0 0 6px var(--bg2)}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--acc);padding:6px 10px;font-size:14px;max-width:260px;display:none;z-index:3}
+.tip b{display:block;color:var(--acc)}
+.hud{position:absolute;left:10px;bottom:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;z-index:2}
+.hud button{min-height:40px;padding:4px 12px;font-size:15px;background:rgba(11,49,96,.9)}
+.hud button.on{background:var(--acc);color:var(--bg2)}
+.hud label{display:flex;align-items:center;gap:8px;background:rgba(11,49,96,.9);border:1px solid var(--line);border-radius:4px;padding:4px 10px;min-height:40px;font-size:15px}
+.hud input[type=range]{width:110px;accent-color:var(--acc)}
+.hint{position:absolute;top:8px;left:12px;font-size:13px;color:var(--mute);pointer-events:none;z-index:2}
+.side{border:1.5px solid var(--line);background:var(--bg);padding:14px 16px}
+.side h2{margin:0 0 4px;font-size:20px;line-height:1.2}
+.side .dims{color:var(--acc);font-weight:600;margin:0 0 10px}
+.tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 14px}
+.tg button{min-height:40px;font-size:14px;padding:4px 6px}
+.plist{list-style:none;margin:0;padding:0;max-height:420px;overflow:auto;border-top:1px solid var(--rule)}
+.plist li{border-bottom:1px solid var(--rule)}
+.plist button{width:100%;text-align:left;background:transparent;border:0;border-radius:0;min-height:44px;padding:6px 4px;display:grid;grid-template-columns:12px minmax(0,1fr);gap:2px 10px;align-items:center}
+.plist button:hover,.plist button.hl{background:rgba(255,216,74,.14)}
+.plist .sw{width:12px;height:12px;border:1px solid var(--ink);grid-row:1/3}
+.plist small{color:var(--mute);font-size:13px}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin:10px 0 0}.key span{display:inline-flex;gap:6px;align-items:center}.key i{width:12px;height:12px;border:1px solid var(--ink);display:inline-block}
+.err{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:20px;color:var(--mute)}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.plist{max-height:none}}
+</style>
+<div class="band">
+  <h1>North and south walls, in 3D</h1>
+  <p class="sub">Every carcass from the current blueprints: north wall rev. K and south wall rev. D (8 boxes). Drag to turn, scroll or pinch to zoom, and tap a panel for its cut size.</p>
+  <div class="tabs" id="walls" role="group" aria-label="Wall"></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</div>
+<div class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="view" id="view" aria-label="3D view of the selected carcass">
+      <div class="hint" id="hint">drag to turn · scroll/pinch to zoom · double-click to reset</div>
+      <div class="tip" id="tip"></div>
+      <div class="err" id="err">This view needs WebGL, which this browser hasn't enabled.</div>
+      <div class="hud">
+        <button type="button" data-v="iso">Iso</button><button type="button" data-v="front">Front</button><button type="button" data-v="side">Side</button><button type="button" data-v="top">Top</button><button type="button" data-v="back">Back</button>
+        <label>Explode <input type="range" id="ex" min="0" max="1" step="0.01" value="0" aria-label="Explode the parts apart"></label>
+      </div>
+    </div>
+    <aside class="side">
+      <h2 id="ttl"></h2><p class="dims" id="dims"></p>
+      <div class="tg" role="group" aria-label="Show or hide">
+        <button type="button" id="tFronts" aria-pressed="true">Fronts</button>
+        <button type="button" id="tBack" aria-pressed="true">Backs</button>
+        <button type="button" id="tDims" aria-pressed="true">Dimensions</button>
+      </div>
+      <ul class="plist" id="plist"></ul>
+      <div class="key"><span><i style="background:#2a5f97"></i>3/4" ply</span><span><i style="background:#d8b77a"></i>maple 1×2</span><span><i style="background:#5b8fcc"></i>1/4" back</span><span><i style="background:#6fd3ff"></i>wall rails (yours)</span><span><i style="background:#1d5592"></i>fronts</span><span><i style="background:#8a6d3f"></i>butcher block</span></div>
+    </aside>
+  </div>
+</div>
+<script src="three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const fr=v=>{const t=Math.round(v*16),w=Math.floor(t/16);let n=t%16,d=16;if(!n)return ''+w;while(n%2===0){n/=2;d/=2}return (w?w+'-':'')+n+'/'+d};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// ---------- parts (inches; x across the wall, y above floor, d = depth back from the face) ----------
+const MAT={ply:{c:0x2a5f97,o:.92,n:'3/4" ply'},maple:{c:0xd8b77a,o:1,n:'maple 1×2'},back:{c:0x5b8fcc,o:.55,n:'1/4" back'},rail:{c:0x6fd3ff,o:.55,n:'wall rail (yours)'},front:{c:0x1d5592,o:.8,n:'3/4" front'},bb:{c:0x8a6d3f,o:1,n:'butcher block'}};
+const SW={ply:'#2a5f97',back:'#5b8fcc',rail:'#6fd3ff',front:'#1d5592',bb:'#8a6d3f'};
+const C={};
+let uid=0;
+function P(g,name,mat,x0,x1,y0,y1,d0,d1,opt={}){(C[g]=C[g]||[]).push({id:'p'+(uid++),g,name,mat,x0,x1,y0,y1,d0,d1,maple:!!opt.maple})}
+const H=106.75;
+// ===================== NORTH WALL (rev K) =====================
+{const TL=38, TB=TL-0.75, PR=1, FT=0.75, SB=PR+FT;
+P('nl','West side','ply',0,0.75,4.25,TB,0,21,{maple:1});
+P('nl','Right side','ply',38.25,39,4.25,TB,0,21,{maple:1});
+P('nl','Bottom','ply',0.75,38.25,4.25,5,0,21,{maple:1});
+const FS=5+(((TB-0.75)-5)-0.75)/2;
+P('nl','Fixed shelf','ply',0.75,38.25,FS,FS+0.75,SB,20,{maple:1});
+P('nl','Front stretcher','ply',0.75,38.25,TB-0.75,TB,SB,SB+3.5);
+P('nl','Rear stretcher (back dado)','ply',0.75,38.25,TB-0.75,TB,16.75,21);
+P('nl','Back, in dado','back',0.5,38.5,4.75,TB-0.5,20,20.25);
+P('nl','Top wall rail','rail',0.75,38.25,TB-4.25,TB-0.75,20.25,21);
+P('nl','Bottom wall rail','rail',0.75,38.25,5,8.5,20.25,21);
+P('nl','Wall stile, left','rail',0.75,4.25,8.5,TB-4.25,20.25,21);
+P('nl','Wall stile, right','rail',34.75,38.25,8.5,TB-4.25,20.25,21);
+P('nl','Left door','front',0.875,19.4375,5.125,TB-0.125,PR,SB);
+P('nl','Right door','front',19.5625,38.125,5.125,TB-0.125,PR,SB);
+P('nd','East side (exposed)','ply',68.25,69,4.25,TL,0,21,{maple:1});
+P('nd','Top','ply',39,68.25,TB,TL,0,21,{maple:1});
+P('nd','Bottom','ply',39,68.25,4.25,5,0,21,{maple:1});
+P('nd','Left wall, set back 1-3/4"','ply',39,39.75,5,TB,SB,21);
+P('nd','Back, in dado','back',39.5,68.5,4.75,TB+0.25,20,20.25);
+P('nd','Top wall rail','rail',39.75,68.25,TB-3.5,TB,20.25,21);
+P('nd','Bottom wall rail','rail',39.75,68.25,5,8.5,20.25,21);
+P('nd','Wall stile, left','rail',39.75,43.25,8.5,TB-3.5,20.25,21);
+P('nd','Wall stile, right','rail',64.75,68.25,8.5,TB-3.5,20.25,21);
+{const hh=10.5625,gB=((TB-5)-0.25-3*hh)/2;for(let i=0;i<3;i++){const y=5.125+i*(hh+gB);P('nd',['Bottom','Middle','Top'][i]+' drawer front','front',39.125,68.125,y,y+hh,PR,SB)}}
+const op=((106-TL)-2.25)/4, sh=[0,1,2].map(i=>TL+op*(i+1)+0.75*i);
+P('no','West side','ply',0,0.75,TB,H,0,20.75,{maple:1});
+P('no','East side (exposed)','ply',38.25,39,TB,H,0,20.75,{maple:1});
+P('no','Bottom (the 38" line)','ply',0.75,38.25,TB,TL,0,20.75,{maple:1});
+P('no','Top','ply',0.75,38.25,106,H,0,20.75,{maple:1});
+sh.forEach((y,i)=>P('no',`Adjustable shelf ${i+1}`,'ply',0.8125,38.1875,y,y+0.75,PR,20.5,{maple:1}));
+P('no','Back, applied','back',0,39,TB,H,20.75,21);}
+// ===================== SOUTH WALL (rev B) =====================
+{const PR=1, SB=1.75, BK=18, L1T=22, L1B=21.25, L2T=75, L2B=74.25;
+const rails=(g,x0,x1,y0,y1)=>{P(g,'Bottom wall rail','rail',x0,x1,y0,y0+3.5,18.25,19);P(g,'Top wall rail','rail',x0,x1,y1-3.5,y1,18.25,19);
+  P(g,'Wall stile, left','rail',x0,x0+3.5,y0+3.5,y1-3.5,18.25,19);P(g,'Wall stile, right','rail',x1-3.5,x1,y0+3.5,y1-3.5,18.25,19)};
+const drw=(g,x0,x1)=>{P(g,'Bottom drawer front','front',x0,x1,5.125,13.0625,PR,SB);P(g,'Top drawer front','front',x0,x1,13.1875,21.125,PR,SB)};
+const doors=(g,x0,x1,y0,y1,lab)=>{const w=((x1-x0)-0.375)/2;P(g,lab+' left door','front',x0+0.125,x0+0.125+w,y0+0.125,y1-0.125,PR,SB);P(g,lab+' right door','front',x0+0.25+w,x1-0.125,y0+0.125,y1-0.125,PR,SB)};
+const braced=(g,x0,x1,y)=>{P(g,'Front stretcher','ply',x0,x1,y-0.75,y,SB,SB+3.5);P(g,'Rear stretcher (back dado)','ply',x0,x1,y-0.75,y,14.75,19)};
+// 1 left drawer box: 0..31, 4.25..21.25, braced top, right wall set back
+P('sld','Left side','ply',0,0.75,4.25,L1B,0,19,{maple:1});
+P('sld','Bottom','ply',0.75,31,4.25,5,0,19,{maple:1});
+P('sld','Right wall, set back','ply',30.25,31,5,L1B-0.75,SB,19);
+braced('sld',0.75,31,L1B);
+P('sld','Back, in dado','back',0.5,30.5,4.75,L1B-0.5,BK,BK+0.25);
+rails('sld',0.75,30.25,5,L1B-0.75);
+drw('sld',0.875,30.875);
+// 2 left door box: 21.25..75, full bottom (22" line) and top (75" line)
+P('sll','Left side','ply',0,0.75,L1B,L2T,0,19,{maple:1});
+P('sll','Bottom (the 22" line)','ply',0.75,31,L1B,L1T,0,19,{maple:1});
+P('sll','Top (the 75" line)','ply',0.75,31,L2B,L2T,0,19,{maple:1});
+P('sll','Right wall, set back','ply',30.25,31,L1T,L2B,SB,19);
+P('sll','Back, in dado','back',0.5,30.5,L1B+0.5,L2B+0.25,BK,BK+0.25);
+rails('sll',0.75,30.25,L1T,L2B);
+P('sll','Adjustable shelf (optional)','ply',0.8125,30.1875,47.375,48.125,SB,17.75,{maple:1});
+doors('sll',0.75,31,L1T,L2B,'Lower');
+// 3 left upper: bottomless, stands on box 2, applied back
+P('slu','Left side','ply',0,0.75,L2T,H,0,18.75,{maple:1});
+P('slu','Top','ply',0.75,31,106,H,0,18.75,{maple:1});
+P('slu','Right wall, set back','ply',30.25,31,L2T,106,SB,18.75);
+P('slu','Adjustable shelf (optional)','ply',0.8125,30.1875,90.125,90.875,SB,18.5,{maple:1});
+P('slu','Back, applied','back',0,31,L2T,H,18.75,19);
+doors('slu',0.75,31,L2T,106,'Upper');
+// 4 middle drawer box: whole, 4.25..21.25, braced top
+P('smd','Left side','ply',31,31.75,4.25,L1B,0,19,{maple:1});
+P('smd','Right side','ply',61.25,62,4.25,L1B,0,19,{maple:1});
+P('smd','Bottom','ply',31.75,61.25,4.25,5,0,19,{maple:1});
+braced('smd',31.75,61.25,L1B);
+P('smd','Back, in dado','back',31.5,61.5,4.75,L1B-0.5,BK,BK+0.25);
+rails('smd',31.75,61.25,5,L1B-0.75);
+drw('smd',31.875,61.125);
+// 5 middle open box: whole, 21.25..75, own bottom, full top
+P('sml','Left side','ply',31,31.75,L1B,L2T,0,19,{maple:1});
+P('sml','Right side','ply',61.25,62,L1B,L2T,0,19,{maple:1});
+P('sml','Bottom (the 22" line)','ply',31.75,61.25,L1B,L1T,0,19,{maple:1});
+P('sml','Top (the 75" line)','ply',31.75,61.25,L2B,L2T,0,19,{maple:1});
+{const opl=(L2B-L1T-1.5)/3;[0,1].forEach(i=>{const y=L1T+opl*(i+1)+0.75*i;P('sml',`Adjustable shelf ${i+1}`,'ply',31.8125,61.1875,y,y+0.75,PR,17.75,{maple:1})})}
+P('sml','Back, in dado','back',31.5,61.5,L1B+0.5,L2B+0.25,BK,BK+0.25);
+rails('sml',31.75,61.25,L1T,L2B);
+// middle upper: bottomless
+P('smu','Left side','ply',31,31.75,L2T,H,0,18.75,{maple:1});
+P('smu','Right side','ply',61.25,62,L2T,H,0,18.75,{maple:1});
+P('smu','Top','ply',31.75,61.25,106,H,0,18.75,{maple:1});
+P('smu','Adjustable shelf','ply',31.8125,61.1875,90.125,90.875,PR,18.5,{maple:1});
+P('smu','Back, applied','back',31,62,L2T,H,18.75,19);
+// right base: 62..93, 4.25..22, full top, left wall set back, bench on top
+P('srb','Right side','ply',92.25,93,4.25,L1T,0,19,{maple:1});
+P('srb','Top (the 22" line)','ply',62,92.25,L1B,L1T,0,19,{maple:1});
+P('srb','Bottom','ply',62,92.25,4.25,5,0,19,{maple:1});
+P('srb','Left wall, set back','ply',62,62.75,5,L1B,SB,19);
+P('srb','Back, in dado','back',62.5,92.5,4.75,L1B+0.25,BK,BK+0.25);
+rails('srb',62.75,92.25,5,L1B);
+drw('srb',62.125,92.125);
+P('srb','Butcher block bench seat','bb',62,93,L1T,L1T+1.5,0,19);
+// right upper: wall-hung, inset back + rails
+P('sru','Right side','ply',92.25,93,L2B,H,0,19,{maple:1});
+P('sru','Bottom (the 75" line)','ply',62,92.25,L2B,L2T,0,19,{maple:1});
+P('sru','Top','ply',62,92.25,106,H,0,19,{maple:1});
+P('sru','Left wall, set back','ply',62,62.75,L2T,106,SB,19);
+P('sru','Back, in dado','back',62.5,92.5,L2T-0.25,106.25,BK,BK+0.25);
+rails('sru',62.75,92.25,L2T,106);
+P('sru','Adjustable shelf (optional)','ply',62.8125,92.1875,90.125,90.875,SB,17.75,{maple:1});
+doors('sru',62,92.25,L2T,106,'Upper');}
+const WALLS={
+ north:{n:'North wall',w:69,frame:68,depth:21,fd:18,groups:[
+  {k:'nl',n:'Left door carcass',dim:'39" W × 33" H × 21" D · braced top',ex:[0,0,0]},
+  {k:'nd',n:'Dresser carcass',dim:'30" W × 33-3/4" H × 21" D',ex:[22,0,0]},
+  {k:'no',n:'Open shelving',dim:'39" W × 69-1/2" H × 21" D · own bottom',ex:[0,24,0]}],all:'69" W × 106-3/4" floor to ceiling'},
+ south:{n:'South wall',w:93,frame:91.5,depth:19,fd:16,groups:[
+  {k:'sld',n:'1 · Left drawers',dim:'31" W × 17" H × 19" D · braced top',ex:[-14,-6,0]},
+  {k:'sll',n:'2 · Left doors',dim:'31" W × 53-3/4" H × 19" D · full top and bottom',ex:[-14,6,0]},
+  {k:'slu',n:'3 · Left upper',dim:'31" W × 31-3/4" H × 19" D · bottomless',ex:[-14,28,0]},
+  {k:'smd',n:'4 · Middle drawers',dim:'31" W × 17" H × 19" D · braced top',ex:[0,-6,0]},
+  {k:'sml',n:'5 · Middle open',dim:'31" W × 53-3/4" H × 19" D · own bottom, full top',ex:[0,6,0]},
+  {k:'smu',n:'6 · Middle upper',dim:'31" W × 31-3/4" H × 19" D · bottomless',ex:[0,28,0]},
+  {k:'srb',n:'7 · Right base + bench',dim:'31" W × 17-3/4" H × 19" D · full top, bench on it',ex:[14,-6,0]},
+  {k:'sru',n:'8 · Right upper',dim:'31" W × 32-1/2" H × 19" D · wall-hung',ex:[14,28,0]}],all:'93" W × 106-3/4" floor to ceiling'}};
+const GINFO={}; for(const w in WALLS) for(const g of WALLS[w].groups) GINFO[g.k]={...g,wall:w};
+function sizeText(p){
+  const w=p.x1-p.x0,h=p.y1-p.y0,d=p.d1-p.d0,dims=[w,h,d].sort((a,b)=>b-a);
+  const fin=`${fr(dims[0])} × ${fr(dims[1])}`;
+  if(!p.maple) return {fin,cut:fin};
+  const L=Math.max(w,h), cut=`${fr(L)} × ${fr(d-1.5)} ply + ${fr(L)} maple 1×2`;
+  return {fin:`${fr(L)} × ${fr(d)}`,cut};
+}
+// ---------- three.js scene ----------
+const view=$('view');
+let R; try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){R=null}
+if(!R||!R.getContext()){ $('err').style.display='grid'; }
+else{
+R.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); view.prepend(R.domElement);
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,1,2000);
+scene.add(new THREE.AmbientLight(0xffffff,.62)); const dl=new THREE.DirectionalLight(0xffffff,.55); dl.position.set(60,120,140); scene.add(dl);
+const dl2=new THREE.DirectionalLight(0xffffff,.25); dl2.position.set(-80,40,-60); scene.add(dl2);
+const edgeMat=new THREE.LineBasicMaterial({color:0xeaf2ff,transparent:true,opacity:.9});
+const meshes=[], byId={};
+const roots={}; for(const g in C){roots[g]=new THREE.Group();scene.add(roots[g])}
+function boxMesh(x0,x1,y0,y1,z0,z1,mat){
+  const geo=new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0);
+  const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:mat.c,transparent:mat.o<1,opacity:mat.o,depthWrite:mat.o>=.9}));
+  m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);
+  const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),edgeMat); m.add(e);
+  return m;
+}
+for(const g in C) for(const p of C[g]){
+  const grp=new THREE.Group(); grp.userData.p=p;
+  const z=d=>-d;
+  if(p.maple){
+    grp.add(boxMesh(p.x0,p.x1,p.y0,p.y1,z(p.d1),z(p.d0+1.5),MAT.ply));
+    grp.add(boxMesh(p.x0,p.x1,p.y0,p.y1,z(p.d0+1.5),z(p.d0),MAT.maple));
+  }else grp.add(boxMesh(p.x0,p.x1,p.y0,p.y1,z(p.d1),z(p.d0),MAT[p.mat]));
+  grp.children.forEach(m=>{m.userData.p=p;meshes.push(m)});
+  p.obj=grp; p.c=new THREE.Vector3((p.x0+p.x1)/2,(p.y0+p.y1)/2,-(p.d0+p.d1)/2);
+  roots[g].add(grp); byId[p.id]=p;
+}
+// context: ply cap, frame, wall, floor grid (shown with all three)
+const ctxs={};
+for(const w in WALLS){const W=WALLS[w],c=new THREE.Group();scene.add(c);ctxs[w]=c;
+  c.add(boxMesh(0,W.w,3.5,4.25,-W.depth,0,{c:0x24507f,o:.9}));
+  c.add(boxMesh(0,W.frame,0,3.5,-W.depth,-(W.depth-W.fd),{c:0x163f6b,o:.5}));
+  const grid=new THREE.GridHelper(200,50,0x4d7fb8,0x2d5c91); grid.position.set(W.w/2,0,-10); c.add(grid);
+  const wl=new THREE.Mesh(new THREE.PlaneGeometry(W.w+22,110),new THREE.MeshBasicMaterial({color:0x123a66,transparent:true,opacity:.55,side:THREE.DoubleSide})); wl.position.set(W.w/2,55,-W.depth-0.05); c.add(wl);}
+// dimension lines
+const dimMat=new THREE.LineBasicMaterial({color:0xffd84a});
+const dimG=new THREE.Group(); scene.add(dimG); let dimLabels=[];
+function setDims(b){
+  dimG.clear(); dimLabels.forEach(l=>l.el.remove()); dimLabels=[];
+  const add=(a,c,off,text)=>{
+    const A=new THREE.Vector3(...a).add(new THREE.Vector3(...off)), B=new THREE.Vector3(...c).add(new THREE.Vector3(...off));
+    const pts=[A,B,new THREE.Vector3(...a),A,new THREE.Vector3(...c),B];
+    dimG.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),dimMat));
+    const el=document.createElement('div'); el.className='lab'; el.textContent=text; view.appendChild(el);
+    dimLabels.push({el,p:A.clone().add(B).multiplyScalar(.5)});
+  };
+  const [x0,y0,z0,x1,y1,z1]=b;
+  add([x0,y1,z1],[x1,y1,z1],[0,5,0],fr(x1-x0)+'"');
+  add([x0,y0,z1],[x0,y1,z1],[-5,0,0],fr(y1-y0)+'"');
+  add([x1,y1,z0],[x1,y1,z1],[0,5,0],fr(z1-z0)+'"');
+}
+// camera orbit
+let tgt=new THREE.Vector3(), sph={r:150,th:.62,ph:1.12}, goal=null, cur='nl', wall='north';
+function place(){const s=Math.sin(sph.ph);cam.position.set(tgt.x+sph.r*s*Math.sin(sph.th),tgt.y+sph.r*Math.cos(sph.ph),tgt.z+sph.r*s*Math.cos(sph.th));cam.lookAt(tgt)}
+const VIEWS={iso:[.62,1.12],front:[0,Math.PI/2],side:[Math.PI/2,Math.PI/2],top:[0,0.02],back:[Math.PI,Math.PI/2]};
+let fitR=150;
+function setView(v){const [th,ph]=VIEWS[v];goal={th,ph,r:fitR};if(matchMedia('(prefers-reduced-motion: reduce)').matches){Object.assign(sph,goal);goal=null;place()}
+  document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+function bbox(gs){let a=[1e9,1e9,1e9,-1e9,-1e9,-1e9];for(const g of gs)for(const p of C[g]){if(!showBack&&(p.mat==='back'||p.mat==='rail'))continue;a=[Math.min(a[0],p.x0),Math.min(a[1],p.y0),Math.min(a[2],-p.d1),Math.max(a[3],p.x1),Math.max(a[4],p.y1),Math.max(a[5],-p.d0)]}return a}
+let showFronts=true, showBack=true, showDims=true, ex=0;
+function apply(){
+  const gs=cur==='all'?WALLS[wall].groups.map(g=>g.k):[cur];
+  for(const g in roots){roots[g].visible=gs.includes(g)}
+  for(const w in ctxs) ctxs[w].visible=cur==='all'&&w===wall;
+  for(const g in C){const o=GINFO[g].ex;roots[g].position.set(cur==='all'?o[0]*ex:0,cur==='all'?o[1]*ex:0,0);
+    const b=bbox([g]),cx=(b[0]+b[3])/2,cy=(b[1]+b[4])/2,cz=(b[2]+b[5])/2;
+    for(const p of C[g]){const k=ex*0.55;p.obj.position.set((p.c.x-cx)*k,(p.c.y-cy)*k,(p.c.z-cz)*k+(p.mat==='front'?ex*16:0)+((p.mat==='back'||p.mat==='rail')?-ex*12:0));
+      p.obj.visible=!((p.mat==='front'&&!showFronts)||((p.mat==='back'||p.mat==='rail')&&!showBack))}}
+  const b=bbox(gs); tgt.set((b[0]+b[3])/2,(b[1]+b[4])/2,(b[2]+b[5])/2);
+  const rad=0.5*Math.hypot(b[3]-b[0],b[4]-b[1],b[5]-b[2])*(1+ex*(cur==='all'?0.55:0.5));
+  const vf=cam.fov*Math.PI/360, hf=Math.atan(Math.tan(vf)*cam.aspect);
+  fitR=rad/Math.sin(Math.min(vf,hf))*1.08;
+  dimG.visible=showDims&&ex<0.02; if(showDims) setDims(b); dimLabels.forEach(l=>l.el.style.display=dimG.visible?'':'none');
+  place();
+}
+function select(k){
+  cur=k; document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  const W=WALLS[wall], G=k==='all'?{n:W.n+', all together',dim:W.all}:GINFO[k]; $('ttl').textContent=G.n; $('dims').textContent=G.dim;
+  const ps=k==='all'?W.groups.flatMap(g=>C[g.k]):C[k];
+  $('plist').innerHTML=ps.map(p=>{const s=sizeText(p);return `<li><button type="button" data-id="${p.id}"><span class="sw" style="background:${p.maple?'linear-gradient(90deg,#d8b77a 35%,#2a5f97 35%)':SW[p.mat]}"></span><span>${esc((k==='all'?GINFO[p.g].n+' · ':'')+p.name)}</span><small>${esc(s.cut)}</small></button></li>`}).join('');
+  apply(); setView('iso');
+}
+function setWall(w){wall=w;document.querySelectorAll('#walls button').forEach(b=>{const on=b.dataset.w===w;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  $('tabs').innerHTML=[...WALLS[w].groups,{k:'all',n:'All together'}].map(g=>`<button type="button" role="tab" data-k="${g.k}">${esc(g.n)}</button>`).join('');
+  try{localStorage.setItem('bi3d.wall',w)}catch(e){}
+  select(WALLS[w].groups[0].k)}
+$('walls').innerHTML=Object.entries(WALLS).map(([k,v])=>`<button type="button" data-w="${k}" aria-pressed="false">${esc(v.n)}</button>`).join('');
+$('walls').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setWall(b.dataset.w)});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(b.dataset.k)});
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+$('ex').addEventListener('input',e=>{ex=+e.target.value;apply();if(!goal)sph.r=fitR,place()});
+const tog=(id,fn)=>$(id).addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);fn(on);apply()});
+tog('tFronts',v=>showFronts=v); tog('tBack',v=>showBack=v); tog('tDims',v=>showDims=v);
+// highlight + tooltip
+let hl=null; const tip=$('tip');
+function highlight(p){
+  if(hl===p)return; if(hl)hl.obj.children.forEach(m=>m.material.emissive.setHex(0));
+  hl=p; if(p)p.obj.children.forEach(m=>m.material.emissive.setHex(0x6b5300));
+  document.querySelectorAll('#plist button').forEach(b=>b.classList.toggle('hl',!!p&&b.dataset.id===p.id));
+}
+function showTip(p,x,y){if(!p){tip.style.display='none';return}const s=sizeText(p);
+  tip.innerHTML=`<b>${esc(p.name)}</b>${esc(MAT[p.mat].n)}${p.maple?' + maple 1×2 edge':''}<br>Finished ${esc(s.fin)}<br>${p.maple?'Cut '+esc(s.cut):''}`;
+  tip.style.display='block';const r=view.getBoundingClientRect();tip.style.left=Math.min(x+14,r.width-270)+'px';tip.style.top=Math.max(y-10,40)+'px'}
+const ray=new THREE.Raycaster(), mv=new THREE.Vector2();
+function pick(x,y){const r=view.getBoundingClientRect();mv.set(x/r.width*2-1,-(y/r.height)*2+1);ray.setFromCamera(mv,cam);
+  const hit=ray.intersectObjects(meshes.filter(m=>m.parent.visible&&m.parent.parent.visible),false)[0];return hit?hit.object.userData.p:null}
+$('plist').addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b)highlight(byId[b.dataset.id])});
+$('plist').addEventListener('pointerleave',()=>highlight(null));
+$('plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=byId[b.dataset.id];highlight(p);const v=p.c.clone().add(p.obj.parent.position).project(cam),r=view.getBoundingClientRect();showTip(p,(v.x+1)/2*r.width,(1-v.y)/2*r.height)});
+// pointer: drag to orbit, pinch/wheel to zoom
+const pts=new Map(); let moved=0, pinch0=0, r0=0;
+view.addEventListener('pointerdown',e=>{view.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;goal=null;view.classList.add('drag');
+  if(pts.size===2){const [a,b]=[...pts.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1]);r0=sph.r}});
+view.addEventListener('pointermove',e=>{const r=view.getBoundingClientRect();
+  if(!pts.has(e.pointerId)){const p=pick(e.clientX-r.left,e.clientY-r.top);highlight(p);showTip(p,e.clientX-r.left,e.clientY-r.top);return}
+  const [px,py]=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);sph.r=Math.max(30,Math.min(900,r0*pinch0/d));place();return}
+  const dx=e.clientX-px,dy=e.clientY-py;moved+=Math.abs(dx)+Math.abs(dy);sph.th-=dx*0.008;sph.ph=Math.max(0.02,Math.min(Math.PI-0.02,sph.ph-dy*0.008));place();tip.style.display='none'});
+const up=e=>{pts.delete(e.pointerId);view.classList.remove('drag');
+  if(moved<4&&e.type==='pointerup'){const r=view.getBoundingClientRect();const p=pick(e.clientX-r.left,e.clientY-r.top);highlight(p);showTip(p,e.clientX-r.left,e.clientY-r.top)}};
+view.addEventListener('pointerup',up);view.addEventListener('pointercancel',up);
+view.addEventListener('wheel',e=>{e.preventDefault();goal=null;sph.r=Math.max(30,Math.min(900,sph.r*(1+Math.sign(e.deltaY)*0.08)));place()},{passive:false});
+view.addEventListener('dblclick',()=>setView('iso'));
+// render loop
+const ro=new ResizeObserver(()=>{const w=view.clientWidth,h=view.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const keep=!goal&&Math.abs(sph.r-fitR)<1;apply();if(keep){sph.r=fitR;place()}});ro.observe(view);
+const v3=new THREE.Vector3();
+function frame(){
+  if(goal){sph.th+=(goal.th-sph.th)*.12;sph.ph+=(goal.ph-sph.ph)*.12;sph.r+=(goal.r-sph.r)*.12;place();if(Math.abs(goal.th-sph.th)+Math.abs(goal.ph-sph.ph)+Math.abs(goal.r-sph.r)/100<0.001)goal=null}
+  R.render(scene,cam);
+  if(dimG.visible){const w=view.clientWidth,h=view.clientHeight;for(const l of dimLabels){v3.copy(l.p).project(cam);l.el.style.left=((v3.x+1)/2*w)+'px';l.el.style.top=((1-v3.y)/2*h)+'px';l.el.style.display=v3.z<1?'':'none'}}
+  requestAnimationFrame(frame);
+}
+cam.aspect=view.clientWidth/Math.max(1,view.clientHeight);cam.updateProjectionMatrix();let w0='north';try{const s=localStorage.getItem('bi3d.wall');if(s&&WALLS[s])w0=s}catch(e){}
+setWall(w0); sph.r=fitR; place(); frame();
+window.__nw3d={select,setWall,setView,setEx:v=>{ex=v;$('ex').value=v;apply();sph.r=fitR;place()}};
+}
+}
+</script>
+</body></html>

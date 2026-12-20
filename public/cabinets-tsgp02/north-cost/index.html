@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>North Wall Wood Cost</title>
+<meta name="claude:search" content="A wood cost calculator for one wall of a built-in cabinet project: a prefinished maple plywood carcass and open shelving with plain-sliced maple exposed end panels and maple 1x2 face edges. Pick a material per part, edit sheet and lumber prices, choose to buy 1x2 boards or rip them from 4/4 maple, and see sheet counts, grain-direction cutting diagrams, a board cut plan and a shopping list. Blueprint styling; similar to a lumber takeoff or cut-list estimate.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a shop takeoff for one wall — exact, calm, quick to adjust at the lumber yard.
+   IDEA: the north-wall blueprint sheet carrying its own material estimate.
+   PICTURE: the live total with a stacked bar by material, then labeled sheet cutting diagrams and a board cut plan.
+   COLOUR and TYPE: blueprint blue, white linework, yellow figures, maple tan for the 1x2; IBM Plex Sans Condensed.
+   LAYOUT: total + breakdown, settings cards, shopping list, cutting diagrams, parts table. */
+:root{color-scheme:dark;--bg:#0f3d6e;--bg2:#0b3160;--ink:#eaf2ff;--mute:#b8cbe6;--acc:#ffd84a;--maple:#d8b77a;--rule:rgba(234,242,255,.22);--line:rgba(234,242,255,.55)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Condensed",Arial Narrow,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:56px 56px}
+.band{padding:clamp(18px,3vw,34px) max(4vw,14px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-size:22px;margin:0 0 12px;line-height:1.2}
+.card{border:1.5px solid var(--line);background:var(--bg);padding:16px 18px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:6px 10px;width:100%}
+input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{font:inherit;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;min-height:44px;padding:8px 16px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(18px,3vw,40px);align-items:start}
+.sub{color:var(--mute);margin:0}
+.total{font-size:clamp(52px,8vw,88px);font-weight:700;color:var(--acc);line-height:1;margin:14px 0 4px}
+.stack{display:flex;height:34px;border:1.5px solid var(--ink);margin:4px 0 14px;overflow:hidden}
+.stack span{height:100%;transition:width .35s ease}
+.rows{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.sw{width:14px;height:14px;border:1px solid var(--ink)}
+.row small{grid-column:2/4;color:var(--mute);font-size:14px}
+.split{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;color:var(--mute)}
+.split b{color:var(--ink)}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band">
+  <h1>North wall wood cost</h1>
+  <p class="sub">Prefinished maple carcass and open shelving, plain-sliced maple east panels, maple 1×2 face edges. Doors, drawers and bracing aren't included.</p>
+  <div class="top">
+    <div>
+      <p class="total num" id="total">$0</p>
+      <p class="sub" id="tline"></p>
+      <p class="sub" style="font-size:14px;margin-top:10px">Starting prices are sample US retail figures. Change them below to your supplier's quotes.</p>
+    </div>
+    <div class="card"><div class="stack" id="stack" aria-hidden="true"></div><div class="rows" id="rows"></div><div class="split" id="split"></div></div>
+  </div>
+</div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card h3{margin:0 0 10px;font-size:18px}
+.f{display:grid;gap:4px;margin-bottom:10px}.f label{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.hint{font-size:14px;color:var(--mute);margin:-4px 0 10px}
+.mp{display:grid;grid-template-columns:14px minmax(0,1fr) 104px;gap:10px;align-items:center;margin-bottom:8px}.mp label{font-size:15px}.mp input{text-align:right}
+</style>
+<div class="band">
+  <h2>Prices and options</h2>
+  <div class="grid">
+    <div class="card"><h3>Sheet prices, per 4×8</h3>
+      <div id="mprices"></div>
+      <div class="f"><label for="spare">Spare sheets of each type used (for mistakes)</label><input id="spare" data-k="spare" type="number" min="0" step="1" inputmode="numeric"></div>
+      <label class="chk"><input type="checkbox" id="grain" data-k="grain"> Keep grain running the length of every part</label>
+      <p class="hint">Grain runs up the sides and along the shelves. Untick it only if the cut parts may be rotated on the sheet.</p>
+    </div>
+    <div class="card"><h3>Maple 1×2 edging</h3>
+      <div class="f"><label for="src">Source</label><select id="src" data-k="src"><option value="boards">Buy S4S 1×2 boards</option><option value="rip">Rip from 4/4 hard maple</option></select></div>
+      <div id="srcBoards" class="two">
+        <div class="f"><label for="blen">Board length</label><select id="blen" data-k="blen"><option value="96">8 ft</option><option value="120">10 ft</option><option value="144">12 ft</option></select></div>
+        <div class="f"><label for="bprice">$ per board</label><input id="bprice" data-k="bprice" type="number" min="0" step="0.5" inputmode="decimal"></div>
+      </div>
+      <div id="srcRip" class="two">
+        <div class="f"><label for="bf">4/4 maple, $ / bd ft</label><input id="bf" data-k="bf" type="number" min="0" step="0.25" inputmode="decimal"></div>
+        <div class="f"><label for="waste">Waste %</label><input id="waste" data-k="waste" type="number" min="0" step="5" inputmode="decimal"></div>
+      </div>
+      <p class="hint" id="srcHint"></p>
+    </div>
+    <div class="card"><h3>Build options</h3>
+      <div class="f"><label for="shelves">Adjustable shelves in the open unit</label><input id="shelves" data-k="shelves" type="number" min="0" max="6" step="1" inputmode="numeric"></div>
+      <label class="chk"><input type="checkbox" id="cap" data-k="cap"> Ply cap over the base frame (69 × 21)</label>
+      <p class="hint">Leave this off if the cap is already in place.</p>
+      <div class="two">
+        <div class="f"><label for="tax">Sales tax %</label><input id="tax" data-k="tax" type="number" min="0" step="0.05" inputmode="decimal"></div>
+        <div class="f"><label for="deliv">Delivery $</label><input id="deliv" data-k="deliv" type="number" min="0" step="5" inputmode="decimal"></div>
+      </div>
+      <button id="reset" type="button">Reset to defaults</button>
+    </div>
+  </div>
+</div>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+th{color:var(--acc);font-weight:600}td.n,th.n{text-align:right}
+.scroll{overflow-x:auto}
+tr.tot td{font-weight:700}
+#plist select{min-height:40px;min-width:220px}tr.grand td{font-weight:700;color:var(--acc)}
+</style>
+<div class="band">
+  <h2>Parts and materials</h2>
+  <p class="sub" style="margin:-4px 0 12px">Each part starts on the material you described: plain-sliced maple for the two exposed east panels, prefinished maple for everything else. Change any part's material here, and the sheet count and cost update.</p>
+  <div class="card"><div class="scroll"><table class="stk"><thead><tr><th>Part</th><th class="n">Qty</th><th class="n">Ply cut (L × W)</th><th>Material</th><th class="n">Maple 1×2</th></tr></thead><tbody id="plist"></tbody></table></div></div>
+</div>
+
+<div class="band">
+  <h2>Shopping list</h2>
+  <div class="card"><div class="scroll"><table><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Cost</th></tr></thead><tbody id="shop"></tbody></table></div></div>
+</div>
+
+<style>
+.mat{margin-bottom:22px}.mat h3{margin:0 0 8px;font-size:17px}
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sheets figure{margin:0}.sheets svg{width:100%;height:auto;display:block;border:1px solid var(--ink);background:var(--bg2)}
+.sheets figcaption,.sticks figcaption{font-size:13px;color:var(--mute);margin-top:3px}
+.sticks{display:grid;gap:10px}.sticks figure{margin:0}.bar{display:flex;gap:2px;height:34px;border:1px solid var(--ink);padding:2px;background:var(--bg2)}.bar span{background:var(--maple);color:#0b3160;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;border-radius:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:0 0 12px}.legend span{display:inline-flex;gap:6px;align-items:center}
+</style>
+<div class="band">
+  <h2>Cutting diagrams</h2>
+  <p class="sub" style="margin:-4px 0 10px">Each 4×8 sheet as nested by the calculator, with the 96" length running up the page. Parts are labelled; tap one for its full size.</p>
+  <div class="legend" id="legend"></div>
+  <div id="nests"></div>
+  <div class="mat"><h3 id="stickHead">Maple 1×2 cut plan</h3><div class="sticks" id="sticks"></div></div>
+</div>
+
+<style>@media(max-width:600px){table{font-size:14px}.stk thead{display:none}.stk tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stk td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7em;text-align:start!important}.stk td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}.stk td:empty{display:none}}</style>
+<div class="band">
+  <details class="card"><summary style="cursor:pointer;font-weight:600;min-height:32px">Assumptions and working with prefinished ply</summary>
+    <ul style="color:var(--mute);margin:12px 0 16px;padding-left:1.1em">
+      <li>Sizes come from the north-wall blueprint. Every 3/4" panel is maple ply with a maple 1×2 (3/4" × 1-1/2") glued to its front edge, so the ply is cut 1-1/2" shallower than the finished panel.</li>
+      <li>The two lower carcass backs are set in dados. The open shelving back is applied to its rear edges. Not included: the 3/4" bracing (you have it), doors, drawer fronts and drawer boxes.</li>
+      <li>East means the right-hand end as you face the north wall: the dresser's exposed right side, and the open shelving's right side above the dresser.</li>
+      <li>Parts follow rev. K of the north-wall blueprint: a left carcass with a braced top (front and rear stretchers), a dresser whose left wall is set back 3/4" behind inset drawer fronts, and open shelving with its own bottom standing on the left carcass. The stretchers and the set-back dresser wall are hidden, so they have no maple edge. The doors, drawer fronts and adjustable shelves sit 1" behind the maple edges, which only changes the depth of the parts behind them.</li>
+      <li>Prefinished ply: glue won't hold on the factory finish, so glued joints need to be in dadoes or rabbets, or have the finish scraped off at the glue line first. Flush-trim the maple edging with a router or block plane rather than a sander, which will cut through the finish next to it. The maple edging and the plain-sliced east panels arrive unfinished, so finish them to match the prefinished sheen.</li>
+      <li>Nesting uses a 1/8" saw kerf. The 1×2 plan leaves 1" per board for squaring the ends.</li>
+      <li>Ripping your own 1×2 assumes 1-1/2" strips plus 1/4" for the saw kerf and jointing, from 4/4 stock (1" nominal), plus the waste %.</li>
+      <li>Section split: sheet cost is shared by area used; maple edging by length.</li>
+    </ul>
+  </details>
+</div>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stk td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+// ---- North wall: parts + nesting engine ----
+const BW=48, BH=96, KERF=0.125;
+const SECTIONS=[{k:'left',n:'Left carcass (doors)',c:'#6fd3ff'},{k:'dresser',n:'Dresser carcass',c:'#f4a6c8'},{k:'open',n:'Open shelving',c:'#c6a8ff'},{k:'cap',n:'Ply cap over frame',c:'#eaf2ff'}];
+// w = across the grain (depth), h = along the grain (length)
+const MATERIALS=[
+  {id:'ps34',t:'3/4',name:'3/4" plain-sliced maple ply',p:175},
+  {id:'pf34',t:'3/4',name:'3/4" prefinished maple ply',p:140},
+  {id:'rm34',t:'3/4',name:'3/4" rotary maple ply (unfinished)',p:110},
+  {id:'pf14',t:'1/4',name:'1/4" prefinished maple ply',p:70},
+  {id:'rm14',t:'1/4',name:'1/4" maple ply (unfinished)',p:65}];
+// w = across the grain (depth), h = along the grain (length)
+function nwParts(o){
+  const P=[];
+  const add=(key,name,short,sec,t,def,q,w,h,maple)=>P.push({key,name,short,sec,t,def,q,w,h,maple:maple||0});
+  add('lSideW','Left carcass side — west','West side','left','3/4','pf34',1,19.5,33,33);
+  add('lSideR','Left carcass side — right (edge shows between fronts)','Mid side','left','3/4','pf34',1,19.5,33,33);
+  add('lBot','Left carcass bottom','Bottom','left','3/4','pf34',1,19.5,37.5,37.5);
+  add('lFix','Left carcass fixed shelf','Fixed shelf','left','3/4','pf34',1,16.75,37.5,37.5);
+  add('lStrF','Front stretcher (set back, hidden)','Front str.','left','3/4','pf34',1,3.5,37.5);
+  add('lStrR','Rear stretcher (back dado)','Rear str.','left','3/4','pf34',1,4.25,37.5);
+  add('lBack','Left carcass back (in dado)','Left back','left','1/4','pf14',1,31.9375,37.9375);
+  add('dEast','Dresser side — east (exposed)','East side','dresser','3/4','ps34',1,19.5,33.75,33.75);
+  add('dRec','Dresser left wall (set back, hidden)','Rec. wall','dresser','3/4','pf34',1,19.25,32.25);
+  add('dTB','Dresser top / bottom','Top/btm','dresser','3/4','pf34',2,19.5,29.25,29.25);
+  add('dBack','Dresser back (in dado)','Dresser back','dresser','1/4','pf14',1,32.6875,28.9375);
+  add('oSideW','Open shelving side — west','West side','open','3/4','pf34',1,19.25,69.5,69.5);
+  add('oSideE','Open shelving side — east (exposed)','East side','open','3/4','ps34',1,19.25,69.5,69.5);
+  add('oTB','Open shelving top / bottom','Top/btm','open','3/4','pf34',2,19.25,37.5,37.5);
+  if(o.shelves>0) add('oShelf','Adjustable shelf (set 1" back)','Shelf','open','3/4','pf34',o.shelves,18,37.375,37.375);
+  add('oBack','Open shelving back','Open back','open','1/4','pf14',1,39,69.5);
+  if(o.cap) add('cap','Ply cap over frame','Cap','cap','3/4','pf34',1,21,69);
+  return P;
+}
+function packOnce(items,heur,rot){
+  const bins=[];
+  const score=(f,w,h)=>heur==='bssf'?[Math.min(f.w-w,f.h-h),Math.max(f.w-w,f.h-h)]:heur==='baf'?[f.w*f.h-w*h,Math.min(f.w-w,f.h-h)]:[f.y+h,f.x];
+  const better=(a,b)=>!b||a[0]<b[0]||(a[0]===b[0]&&a[1]<b[1]);
+  for(const it of items){
+    const w0=it.w+KERF,h0=it.h+KERF; let best=null;
+    const orients=rot?[[w0,h0,0],[h0,w0,1]]:[[w0,h0,0]];
+    bins.forEach((b,bi)=>b.free.forEach(f=>{for(const [w,h,r] of orients) if(w<=f.w+1e-9&&h<=f.h+1e-9){const s=score(f,w,h);if(better(s,best&&best.s))best={s,bi,x:f.x,y:f.y,w,h,r}}}));
+    if(!best){
+      bins.push({free:[{x:0,y:0,w:BW+KERF,h:BH+KERF}],used:[]});
+      const fit=orients.find(([w,h])=>w<=BW+KERF+1e-9&&h<=BH+KERF+1e-9);
+      if(!fit) throw new Error('Part too big for a 4×8 sheet: '+it.name);
+      best={bi:bins.length-1,x:0,y:0,w:fit[0],h:fit[1],r:fit[2]};
+    }
+    const b=bins[best.bi],R={x:best.x,y:best.y,w:best.w,h:best.h};
+    b.used.push({...R,it,r:best.r});
+    const nf=[];
+    for(const f of b.free){
+      if(R.x>=f.x+f.w||R.x+R.w<=f.x||R.y>=f.y+f.h||R.y+R.h<=f.y){nf.push(f);continue}
+      if(R.x>f.x)nf.push({x:f.x,y:f.y,w:R.x-f.x,h:f.h});
+      if(R.x+R.w<f.x+f.w)nf.push({x:R.x+R.w,y:f.y,w:f.x+f.w-R.x-R.w,h:f.h});
+      if(R.y>f.y)nf.push({x:f.x,y:f.y,w:f.w,h:R.y-f.y});
+      if(R.y+R.h<f.y+f.h)nf.push({x:f.x,y:R.y+R.h,w:f.w,h:f.y+f.h-R.y-R.h});
+    }
+    b.free=nf.filter((a,i)=>!nf.some((c,j)=>j!==i&&a.x>=c.x&&a.y>=c.y&&a.x+a.w<=c.x+c.w&&a.y+a.h<=c.y+c.h&&(j<i||a.x!==c.x||a.y!==c.y||a.w!==c.w||a.h!==c.h)));
+  }
+  return bins;
+}
+function packSheets(items,rot){
+  if(!items.length)return [];
+  const sorts=[(a,b)=>b.w*b.h-a.w*a.h,(a,b)=>Math.max(b.w,b.h)-Math.max(a.w,a.h)||b.w*b.h-a.w*a.h,(a,b)=>b.h-a.h||b.w-a.w,(a,b)=>b.w-a.w||b.h-a.h];
+  let best=null;
+  for(const s of sorts)for(const h of ['bssf','baf','bl']){const r=packOnce([...items].sort(s),h,rot);if(!best||r.length<best.length)best=r}
+  return best;
+}
+// 1D: cut 1x2 lengths from boards; 1" end trim per board
+function packSticks(lengths,cap){
+  const bins=[];
+  for(const x of [...lengths].sort((a,b)=>b.len-a.len)){
+    if(x.len>cap-1) return null;
+    let b=bins.find(b=>b.reduce((s,p)=>s+p.len+KERF,0)+x.len<=cap-1);
+    if(!b){b=[];bins.push(b)} b.push(x);
+  }
+  return bins;
+}
+
+
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>'$'+Math.round(v).toLocaleString('en-US');
+const fr=v=>{const t=Math.round(v*16),w=Math.floor(t/16);let n=t%16,d=16;if(!n)return ''+w;while(n%2===0){n/=2;d/=2}return (w?w+'-':'')+n+'/'+d};
+const DEF={prices:Object.fromEntries(MATERIALS.map(m=>[m.id,m.p])),assign:{},spare:0,grain:true,src:'boards',blen:'96',bprice:17,bf:7,waste:25,shelves:3,cap:false,tax:0,deliv:0};
+const KEY='northWallWood.v2';
+let S; try{S=Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){S=JSON.parse(JSON.stringify(DEF))}
+for(const m of MATERIALS) if(!(m.id in S.prices)) S.prices[m.id]=m.p;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const MATS=Object.fromEntries(MATERIALS.map(m=>[m.id,m.name]));
+const MCOL={ps34:'#ff9f7a',pf34:'#6fd3ff',rm34:'#a9c8ff',pf14:'#7be0a6',rm14:'#c3f2d3',maple:'#d8b77a'};
+const MFOR={ps34:'exposed east panels',pf34:'panels and shelves',rm34:'panels',pf14:'backs',rm14:'backs'};
+const SCOL=Object.fromEntries(SECTIONS.map(s=>[s.k,s.c]));
+function renderPrices(){$('mprices').innerHTML=MATERIALS.map(m=>`<div class="mp"><span class="sw" style="background:${MCOL[m.id]}"></span><label for="pr_${m.id}">${esc(m.name)}</label><input id="pr_${m.id}" data-mat="${m.id}" type="number" min="0" step="1" inputmode="decimal" value="${esc(S.prices[m.id])}"></div>`).join('')}
+function load(){renderPrices();for(const el of document.querySelectorAll('[data-k]')){const v=S[el.dataset.k];if(el.type==='checkbox')el.checked=!!v;else el.value=v}}
+function compute(){
+  S.shelves=Math.max(0,Math.min(6,Math.round(+S.shelves||0)));
+  $('srcBoards').style.display=S.src==='boards'?'':'none';$('srcRip').style.display=S.src==='rip'?'':'none';
+  const P=nwParts({shelves:S.shelves,cap:S.cap});
+  P.forEach(p=>{const a=S.assign[p.key];p.mat=a&&MATERIALS.some(m=>m.id===a&&m.t===p.t)?a:p.def});
+  const sec=Object.fromEntries(SECTIONS.map(s=>[s.k,0])), mat={maple:0}, qty={};
+  const shop=[], nests=[], used=[];
+  for(const M of MATERIALS){
+    const m=M.id, ps=P.filter(p=>p.mat===m); if(!ps.length)continue; used.push(m);
+    const bins=packSheets(ps.flatMap(p=>Array(p.q).fill(p)),!S.grain);
+    const n=bins.length+(+S.spare||0), cost=n*(+S.prices[m]||0);
+    mat[m]=cost; qty[m]=n;
+    const tot=ps.reduce((a,p)=>a+p.w*p.h*p.q,0);
+    ps.forEach(p=>sec[p.sec]+=cost*p.w*p.h*p.q/tot);
+    shop.push([MATS[m]+(+S.spare?` (incl. ${+S.spare} spare)`:''),n+' sheet'+(n===1?'':'s'),money(S.prices[m]),cost]);
+    nests.push({m,bins,used:tot/144});
+  }
+  const L=P.flatMap(p=>p.maple?Array(p.q).fill({len:p.maple,short:p.short,sec:p.sec}):[]);
+  const totLen=L.reduce((a,x)=>a+x.len,0);
+  let sticks=null, mcost=0;
+  if(S.src==='boards'){
+    sticks=packSticks(L,+S.blen); mcost=sticks.length*(+S.bprice||0);
+    shop.push([`Maple 1×2 S4S, ${+S.blen/12} ft boards`,sticks.length+' boards',money(S.bprice),mcost]);
+    $('srcHint').textContent=`${L.length} pieces, ${(totLen/12).toFixed(1)} ft in all. The longest is ${fr(Math.max(...L.map(x=>x.len)))}".`;
+  }else{
+    const bf=totLen*(1.5+0.25)/144*(1+(+S.waste||0)/100); mcost=bf*(+S.bf||0);
+    shop.push(['4/4 hard maple, rip into 1×2',bf.toFixed(1)+' bd ft','$'+(+S.bf).toFixed(2),mcost]);
+    $('srcHint').textContent=`${(totLen/12).toFixed(1)} ft of 1×2 to rip. Buy boards at least ${Math.ceil(Math.max(...L.map(x=>x.len))/12)} ft long so the longest pieces come out whole.`;
+  }
+  mat.maple=mcost; L.forEach(x=>sec[x.sec]+=mcost*x.len/totLen);
+  const sub=Object.values(mat).reduce((a,b)=>a+b,0), tax=sub*(+S.tax||0)/100, del=+S.deliv||0, total=sub+tax+del;
+  $('total').textContent=money(total);
+  $('tline').textContent=`${used.reduce((s,m)=>s+qty[m],0)} sheets of maple ply across ${used.length} types · ${S.src==='boards'?sticks.length+' maple 1×2 boards':'maple ripped from 4/4'}`+(tax?` · ${money(tax)} tax`:'')+(del?` · ${money(del)} delivery`:'');
+  const rowsD=[...used.map(m=>[m,MATS[m]+' — '+MFOR[m],`${qty[m]} sheet${qty[m]===1?'':'s'}`]),['maple','Maple 1×2 face edges',S.src==='boards'?`${sticks.length} boards`:'ripped from 4/4']];
+  $('stack').innerHTML=rowsD.map(([k,n])=>`<span title="${esc(n)}" style="width:${sub?(mat[k]/sub*100).toFixed(2):0}%;background:${MCOL[k]}"></span>`).join('');
+  $('rows').innerHTML=rowsD.map(([k,n,q])=>`<div class="row"><span class="sw" style="background:${MCOL[k]}"></span><b>${esc(n)}</b><b class="num">${money(mat[k])}</b><small>${esc(q)} · ${sub?(mat[k]/sub*100).toFixed(0):0}%</small></div>`).join('');
+  $('split').innerHTML='By section: '+SECTIONS.filter(s=>sec[s.k]>0.5).map(s=>`<span>${esc(s.n)} <b class="num">${money(sec[s.k])}</b></span>`).join('');
+  $('shop').innerHTML=shop.map(r=>`<tr><td>${esc(r[0])}</td><td class="n num">${esc(r[1])}</td><td class="n num">${esc(r[2])}</td><td class="n num">${money(r[3])}</td></tr>`).join('')
+    +`<tr class="tot"><td>Wood subtotal</td><td></td><td></td><td class="n num">${money(sub)}</td></tr>`
+    +(tax?`<tr><td>Sales tax ${esc(S.tax)}%</td><td></td><td></td><td class="n num">${money(tax)}</td></tr>`:'')
+    +(del?`<tr><td>Delivery</td><td></td><td></td><td class="n num">${money(del)}</td></tr>`:'')
+    +`<tr class="grand"><td>Total</td><td></td><td></td><td class="n num">${money(total)}</td></tr>`;
+  // cutting diagrams (sheet drawn 48 wide x 96 tall)
+  $('legend').innerHTML=SECTIONS.filter(s=>s.k!=='cap'||S.cap).map(s=>`<span><span class="sw" style="background:${s.c}"></span>${esc(s.n)}</span>`).join('');
+  $('nests').innerHTML=nests.map(({m,bins,used})=>`<div class="mat"><h3><span class="sw" style="display:inline-block;vertical-align:-1px;margin-right:8px;background:${MCOL[m]}"></span>${esc(MATS[m])} · ${bins.length} sheet${bins.length>1?'s':''}${+S.spare?` + ${+S.spare} spare`:''} · ${(used/(bins.length*32)*100).toFixed(0)}% used</h3><div class="sheets">${bins.map((b,i)=>`<figure><svg viewBox="-0.5 -0.5 49 97" role="img" aria-label="Sheet ${i+1} of ${esc(MATS[m])}">${b.used.map(u=>{const p=u.it,w=u.r?p.h:p.w,h=u.r?p.w:p.h,cx=u.x+w/2,cy=u.y+h/2,vert=h>w*1.4,fs=Math.min(3.4,Math.max(2.2,Math.min(w,h)/6));
+      const lab=`<text x="${cx}" y="${cy}" font-size="${fs}" text-anchor="middle" fill="#0b3160" font-weight="700" ${vert?`transform="rotate(-90 ${cx} ${cy})"`:''}><tspan x="${cx}" dy="-0.2em">${esc(p.short)}</tspan><tspan x="${cx}" dy="1.15em" font-weight="400">${fr(p.h)} × ${fr(p.w)}</tspan></text>`;
+      return `<g><title>${esc(p.name)} — ${fr(p.h)} × ${fr(p.w)}</title><rect x="${u.x}" y="${u.y}" width="${w}" height="${h}" fill="${SCOL[p.sec]}" fill-opacity=".9" stroke="#0b3160" stroke-width=".35"/>${Math.min(w,h)>=6?lab:''}</g>`}).join('')}</svg><figcaption>Sheet ${i+1} · ${b.used.length} part${b.used.length>1?'s':''}</figcaption></figure>`).join('')}</div></div>`).join('');
+  // 1x2 plan
+  if(sticks){
+    $('stickHead').textContent=`Maple 1×2 cut plan · ${sticks.length} boards at ${+S.blen/12} ft`;
+    const B=+S.blen;
+    $('sticks').innerHTML=sticks.map((b,i)=>{const used=b.reduce((a,p)=>a+p.len+KERF,0);return `<figure><div class="bar" role="img" aria-label="Board ${i+1}: ${esc(b.map(p=>p.short+' '+fr(p.len)+'"').join(', '))}">${b.map(p=>`<span title="${esc(p.short)} — ${fr(p.len)}&quot;" style="flex:0 0 ${(p.len/B*100).toFixed(3)}%">${esc(p.short)} ${fr(p.len)}"</span>`).join('')}</div><figcaption>Board ${i+1} · ${fr(Math.max(0,B-used))}" offcut</figcaption></figure>`}).join('');
+  }else{
+    $('stickHead').textContent='Maple 1×2 lengths to rip';
+    $('sticks').innerHTML=`<p class="sub">${L.map(x=>`${esc(x.short)} ${fr(x.len)}"`).join(' · ')}</p>`;
+  }
+  $('plist').innerHTML=P.map(p=>`<tr><td>${esc(p.name)}</td><td class="n num">${p.q}</td><td class="n num">${fr(p.h)} × ${fr(p.w)}</td><td><select aria-label="Material for ${esc(p.name)}" data-part="${p.key}" style="border-left:6px solid ${MCOL[p.mat]}">${MATERIALS.filter(m=>m.t===p.t).map(m=>`<option value="${m.id}"${m.id===p.mat?' selected':''}>${esc(m.name)}</option>`).join('')}</select></td><td class="n num">${p.maple?fr(p.maple)+'"':'—'}</td></tr>`).join('');
+  save();
+}
+const onChange=e=>{const el=e.target;if(el.dataset.mat){S.prices[el.dataset.mat]=+el.value||0;compute();return}if(el.dataset.part){S.assign[el.dataset.part]=el.value;compute();return}if(!el.dataset.k)return;S[el.dataset.k]=el.type==='checkbox'?el.checked:el.type==='number'?(+el.value||0):el.value;compute()};
+document.addEventListener('input',e=>{if(e.target.type==='number')onChange(e)});
+document.addEventListener('change',onChange);
+$('reset').addEventListener('click',()=>{S=JSON.parse(JSON.stringify(DEF));load();compute()});
+load();compute();
+}
+</script>
+</body></html>
