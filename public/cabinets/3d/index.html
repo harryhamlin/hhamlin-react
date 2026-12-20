@@ -58,7 +58,7 @@ button[aria-pressed=true],button.on{background:var(--acc);color:var(--bg2);borde
 </style>
 <div class="band">
   <h1>North and south walls, in 3D</h1>
-  <p class="sub">Every carcass from the current blueprints: north wall rev. N (stone-topped dresser) and south wall rev. G (8 boxes, butcher-block bench top), with maple drawer and door pulls. Press Room for an eye-level view inside the room, drawn from your photos. Switch between Maple (a finished look, with grain, shadows and the room) and Blueprint. Drag to turn, scroll or pinch to zoom, and tap a panel for its cut size.</p>
+  <p class="sub">Every carcass from the current blueprints: north wall rev. N (stone-topped dresser) and south wall rev. H (8 boxes, butcher-block bench top), with maple drawer and door pulls. Press Room for an eye-level view inside the room, drawn from your photos. Switch between Maple (a finished look, with grain, shadows and the room) and Blueprint. Drag to turn, scroll or pinch to zoom, and tap a panel for its cut size.</p>
   <div class="tabs" id="walls" role="group" aria-label="Wall"></div>
   <div class="tabs" role="tablist" id="tabs"></div>
 </div>
@@ -172,20 +172,22 @@ braced('smd',31.75,61.25,L1B);
 P('smd','Back, in dado','back',31.5,61.5,4.75,L1B-0.5,BK,BK+0.25);
 rails('smd',31.75,61.25,5,L1B-0.75);
 drw('smd',31.875,61.125);
-// 5 middle open box: whole, 21.25..75, own bottom, full top
+// 5 middle door box: whole, 21.25..75, own bottom, full top, pair of doors
 P('sml','Left side','ply',31,31.75,L1B,L2T,0,19,{maple:1});
 P('sml','Right side','ply',61.25,62,L1B,L2T,0,19,{maple:1});
 P('sml','Bottom (the 22" line)','ply',31.75,61.25,L1B,L1T,0,19,{maple:1});
 P('sml','Top (the 75" line)','ply',31.75,61.25,L2B,L2T,0,19,{maple:1});
-{const opl=(L2B-L1T-1.5)/3;[0,1].forEach(i=>{const y=L1T+opl*(i+1)+0.75*i;P('sml',`Adjustable shelf ${i+1}`,'ply',31.8125,61.1875,y,y+0.75,PR,17.75,{maple:1})})}
+{const opl=(L2B-L1T-1.5)/3;[0,1].forEach(i=>{const y=L1T+opl*(i+1)+0.75*i;P('sml',`Adjustable shelf ${i+1}`,'ply',31.8125,61.1875,y,y+0.75,SB,17.75,{maple:1})})}
 P('sml','Back, in dado','back',31.5,61.5,L1B+0.5,L2B+0.25,BK,BK+0.25);
 rails('sml',31.75,61.25,L1T,L2B);
-// middle upper: bottomless
+doors('sml',31.75,61.25,L1T,L2B,'Lower');
+// 6 middle upper: bottomless door box on box 5, right wall set back behind its doors
 P('smu','Left side','ply',31,31.75,L2T,H,0,18.75,{maple:1});
-P('smu','Right side','ply',61.25,62,L2T,H,0,18.75,{maple:1});
-P('smu','Top','ply',31.75,61.25,106,H,0,18.75,{maple:1});
-P('smu','Adjustable shelf','ply',31.8125,61.1875,90.125,90.875,PR,18.5,{maple:1});
+P('smu','Top','ply',31.75,62,106,H,0,18.75,{maple:1});
+P('smu','Right wall, set back','ply',61.25,62,L2T,106,SB,18.75);
+P('smu','Adjustable shelf (optional)','ply',31.8125,61.1875,90.125,90.875,SB,18.5,{maple:1});
 P('smu','Back, applied','back',31,62,L2T,H,18.75,19);
+doors('smu',31.75,62,L2T,106,'Upper');
 // right base: 62..93, 4.25..22, full top, left wall set back, bench on top
 P('srb','Right side','ply',92.25,93,4.25,L1B,0,19,{maple:1});
 braced('srb',62,92.25,L1B);
@@ -195,15 +197,14 @@ P('srb','Back, in dado','back',62.5,92.5,4.75,L1B-0.5,BK,BK+0.25);
 rails('srb',62.75,92.25,5,L1B-0.75);
 drw('srb',62.125,92.125);
 P('srb','Butcher block (the top of the box)','bb',62,93,L1B,L1B+1.5,0,19);
-// right upper: wall-hung, inset back + rails
+// 8 right upper: open, wall-hung, both sides full, own bottom (the 75" line), inset back + rails
+P('sru','Left side','ply',62,62.75,L2B,H,0,19,{maple:1});
 P('sru','Right side','ply',92.25,93,L2B,H,0,19,{maple:1});
-P('sru','Bottom (the 75" line)','ply',62,92.25,L2B,L2T,0,19,{maple:1});
-P('sru','Top','ply',62,92.25,106,H,0,19,{maple:1});
-P('sru','Left wall, set back','ply',62,62.75,L2T,106,SB,19);
+P('sru','Bottom (the 75" line)','ply',62.75,92.25,L2B,L2T,0,19,{maple:1});
+P('sru','Top','ply',62.75,92.25,106,H,0,19,{maple:1});
 P('sru','Back, in dado','back',62.5,92.5,L2T-0.25,106.25,BK,BK+0.25);
 rails('sru',62.75,92.25,L2T,106);
-P('sru','Adjustable shelf (optional)','ply',62.8125,92.1875,90.125,90.875,SB,17.75,{maple:1});
-doors('sru',62,92.25,L2T,106,'Upper');}
+P('sru','Adjustable shelf','ply',62.8125,92.1875,90.125,90.875,PR,17.75,{maple:1});}
 const WALLS={
  north:{n:'North wall',w:69,frame:68,depth:21,fd:18,groups:[
   {k:'nl',n:'Left door carcass',dim:'39" W × 33" H × 21" D · braced top',ex:[0,0,0]},
@@ -214,10 +215,10 @@ const WALLS={
   {k:'sll',n:'2 · Left doors',dim:'31" W × 53-3/4" H × 19" D · full top and bottom',ex:[-14,6,0]},
   {k:'slu',n:'3 · Left upper',dim:'31" W × 31-3/4" H × 19" D · bottomless',ex:[-14,28,0]},
   {k:'smd',n:'4 · Middle drawers',dim:'31" W × 17" H × 19" D · braced top',ex:[0,-6,0]},
-  {k:'sml',n:'5 · Middle open',dim:'31" W × 53-3/4" H × 19" D · own bottom, full top',ex:[0,6,0]},
-  {k:'smu',n:'6 · Middle upper',dim:'31" W × 31-3/4" H × 19" D · bottomless',ex:[0,28,0]},
+  {k:'sml',n:'5 · Middle doors',dim:'31" W × 53-3/4" H × 19" D · own bottom, full top, doors',ex:[0,6,0]},
+  {k:'smu',n:'6 · Middle upper',dim:'31" W × 31-3/4" H × 19" D · bottomless, doors',ex:[0,28,0]},
   {k:'srb',n:'7 · Right base + bench',dim:'31" W × 17" H × 19" D · braced top, butcher block is the top',ex:[14,-6,0]},
-  {k:'sru',n:'8 · Right upper',dim:'31" W × 32-1/2" H × 19" D · wall-hung',ex:[14,28,0]}],all:'93" W × 106-3/4" floor to ceiling'}};
+  {k:'sru',n:'8 · Right upper',dim:'31" W × 32-1/2" H × 19" D · wall-hung, open',ex:[14,28,0]}],all:'93" W × 106-3/4" floor to ceiling'}};
 const GINFO={}; for(const w in WALLS) for(const g of WALLS[w].groups) GINFO[g.k]={...g,wall:w};
 function sizeText(p){
   const w=p.x1-p.x0,h=p.y1-p.y0,d=p.d1-p.d0,dims=[w,h,d].sort((a,b)=>b-a);
@@ -350,13 +351,13 @@ for(const g in C) for(const p of C[g]){
 // context: ply cap, frame, wall, floor grid (shown with all three)
 const ctxs={};
 // ---------- the room (from the two photos): room coords X west→east, Z north→south, Y up ----------
-const RW=132, RD=138, ROOMONLY=[];
+const RW=132, RD=138, ROOMONLY=[], WALLHW=[];
 const ROOM={N:{n:[0,0,1],open:[{u0:41,u1:97,v0:64,v1:103,k:'win'}]},
   S:{n:[0,0,-1],open:[]},
   W:{n:[1,0,0],open:[{u0:RD-38.5,u1:RD-6.5,v0:0,v1:80,k:'door'}]},
   E:{n:[-1,0,0],open:[{u0:4,u1:60,v0:38,v1:104,k:'win',tr:94},{u0:RD-64,u1:RD-24,v0:36,v1:104,k:'win',tr:94}]}};
 function makeRoom(withBed){
-  const G=new THREE.Group(), std=(c,r)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+  let G=new THREE.Group(), std=(c,r)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
   const wallM=std(0xeeeae3,.95), white=std(0xf5f4f1,.5), shade=std(0xf7f5f0,.9), black=new THREE.MeshStandardMaterial({color:0x1a1a1a,roughness:.5,metalness:.3});
   const glass=new THREE.MeshStandardMaterial({color:0xdde8ee,roughness:.05,transparent:true,opacity:.16,depthWrite:false});
   const outM=new THREE.MeshBasicMaterial({map:TX.out});
@@ -367,10 +368,12 @@ function makeRoom(withBed){
     mesh.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);mesh.userData.cast=!!cast;G.add(mesh);return mesh}
   function wplane(w,u0,u1,v0,v1,d,m){const mesh=new THREE.Mesh(new THREE.PlaneGeometry(u1-u0,v1-v0),m);
     mesh.position.set(...P3(w,(u0+u1)/2,(v0+v1)/2,d));mesh.rotation.y={N:0,S:Math.PI,W:Math.PI/2,E:-Math.PI/2}[w];G.add(mesh);return mesh}
+  const G0=G;
   for(const w in ROOM){const L=(w==='N'||w==='S')?RW:RD, O=ROOM[w].open;
     const us=[...new Set([0,L,...O.flatMap(o=>[o.u0,o.u1])])].sort((a,b)=>a-b), vs=[...new Set([0,H,...O.flatMap(o=>[o.v0,o.v1])])].sort((a,b)=>a-b);
     for(let i=0;i<us.length-1;i++)for(let j=0;j<vs.length-1;j++){const cu=(us[i]+us[i+1])/2,cv=(vs[j]+vs[j+1])/2;
       if(!O.some(o=>cu>o.u0&&cu<o.u1&&cv>o.v0&&cv<o.v1)) wplane(w,us[i],us[i+1],vs[j],vs[j+1],0,wallM)}
+    const HW=new THREE.Group(); HW.userData.n=ROOM[w].n; HW.userData.p=P3(w,0,0,0); G0.add(HW); WALLHW.push(HW); G=HW;
     for(const o of O){
       wbox(w,o.u0-.5,o.u0,o.v0,o.v1,0,5,wallM); wbox(w,o.u1,o.u1+.5,o.v0,o.v1,0,5,wallM); wbox(w,o.u0,o.u1,o.v1,o.v1+.5,0,5,wallM);
       if(o.k==='win'){const um=(o.u0+o.u1)/2;
@@ -385,7 +388,8 @@ function makeRoom(withBed){
         wbox(w,o.u0-3.5,o.u0,0,o.v1+3.5,-.6,0,white); wbox(w,o.u1,o.u1+3.5,0,o.v1+3.5,-.6,0,white); wbox(w,o.u0,o.u1,o.v1,o.v1+3.5,-.6,0,white);
         for(const y of [9,40,70]) wbox(w,o.u1-.45,o.u1+.15,y,y+4,.7,1.3,black);
         wbox(w,o.u0+1.6,o.u0+6,36,36.8,.2,1.2,black); wbox(w,o.u0+1.2,o.u0+3,35.2,37.6,.9,1.2,black);
-      }}}
+      }}
+    G=G0;}
   // ceiling + drum light
   const ce=new THREE.Mesh(new THREE.PlaneGeometry(RW,RD),new THREE.MeshStandardMaterial({color:0xf3f1ec,roughness:.95,emissive:0x8d8a84})); ce.rotation.x=Math.PI/2; ce.position.set(RW/2,H,RD/2); G.add(ce);
   const drum=new THREE.Mesh(new THREE.CylinderGeometry(9.5,9.5,7,48,1,true),new THREE.MeshStandardMaterial({color:0xe9e7e2,roughness:.95,side:THREE.DoubleSide,emissive:0x2a2822}));
@@ -432,7 +436,8 @@ function setDims(b){
 }
 // camera orbit
 let roomCam=false; let tgt=new THREE.Vector3(), sph={r:150,th:.62,ph:1.12}, goal=null, cur='nl', wall='north';
-function place(){const s=Math.sin(sph.ph);cam.position.set(tgt.x+sph.r*s*Math.sin(sph.th),tgt.y+sph.r*Math.cos(sph.ph),tgt.z+sph.r*s*Math.cos(sph.th));cam.lookAt(tgt)}
+function place(){const s=Math.sin(sph.ph);cam.position.set(tgt.x+sph.r*s*Math.sin(sph.th),tgt.y+sph.r*Math.cos(sph.ph),tgt.z+sph.r*s*Math.cos(sph.th));cam.lookAt(tgt);
+  for(const hw of WALLHW){const rm=hw.parent; rm.updateMatrixWorld(); const c=rm.worldToLocal(cam.position.clone()), n=hw.userData.n, q=hw.userData.p; hw.visible=((c.x-q[0])*n[0]+(c.y-q[1])*n[1]+(c.z-q[2])*n[2])>0}}
 const VIEWS={iso:[.62,1.12],front:[0,Math.PI/2],side:[Math.PI/2,Math.PI/2],top:[0,0.02],back:[Math.PI,Math.PI/2]};
 let fitR=150;
 function setView(v){

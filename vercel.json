@@ -1,6 +1,6 @@
 {
   "redirects": [
     { "source": "/cabinets", "destination": "/cabinets/", "permanent": true },
-    { "source": "/cabinets/:page(3d|bedroom|north|south|north-cost)", "destination": "/cabinets/:page/", "permanent": true }
+    { "source": "/cabinets/:page(3d|3d-b|north|south|north-cost)", "destination": "/cabinets/:page/", "permanent": true }
   ]
 }
