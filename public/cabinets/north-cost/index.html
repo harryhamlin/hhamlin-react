@@ -135,7 +135,8 @@ tr.tot td{font-weight:700}
       <li>Sizes come from the north-wall blueprint. Every 3/4" panel is maple ply with a maple 1×2 (3/4" × 1-1/2") glued to its front edge, so the ply is cut 1-1/2" shallower than the finished panel.</li>
       <li>The two lower carcass backs are set in dados. The open shelving back is applied to its rear edges. Not included: the 3/4" bracing (you have it), doors, drawer fronts and drawer boxes.</li>
       <li>East means the right-hand end as you face the north wall: the dresser's exposed right side, and the open shelving's right side above the dresser.</li>
-      <li>Parts follow rev. K of the north-wall blueprint: a left carcass with a braced top (front and rear stretchers), a dresser whose left wall is set back 3/4" behind inset drawer fronts, and open shelving with its own bottom standing on the left carcass. The stretchers and the set-back dresser wall are hidden, so they have no maple edge. The doors, drawer fronts and adjustable shelves sit 1" behind the maple edges, which only changes the depth of the parts behind them.</li>
+      <li>The dresser has a braced top (two stretchers) because a 2 cm stone top sits on it; the stone isn't included here.</li>
+      <li>Parts follow rev. M of the north-wall blueprint: a left carcass with a braced top (front and rear stretchers), a dresser whose left wall is set back 3/4" behind inset drawer fronts, and open shelving with its own bottom standing on the left carcass. The stretchers and the set-back dresser wall are hidden, so they have no maple edge. The doors, drawer fronts and adjustable shelves sit 1" behind the maple edges, which only changes the depth of the parts behind them.</li>
       <li>Prefinished ply: glue won't hold on the factory finish, so glued joints need to be in dadoes or rabbets, or have the finish scraped off at the glue line first. Flush-trim the maple edging with a router or block plane rather than a sander, which will cut through the finish next to it. The maple edging and the plain-sliced east panels arrive unfinished, so finish them to match the prefinished sheen.</li>
       <li>Nesting uses a 1/8" saw kerf. The 1×2 plan leaves 1" per board for squaring the ends.</li>
       <li>Ripping your own 1×2 assumes 1-1/2" strips plus 1/4" for the saw kerf and jointing, from 4/4 stock (1" nominal), plus the waste %.</li>
@@ -166,10 +167,12 @@ function nwParts(o){
   add('lStrF','Front stretcher (set back, hidden)','Front str.','left','3/4','pf34',1,3.5,37.5);
   add('lStrR','Rear stretcher (back dado)','Rear str.','left','3/4','pf34',1,4.25,37.5);
   add('lBack','Left carcass back (in dado)','Left back','left','1/4','pf14',1,31.9375,37.9375);
-  add('dEast','Dresser side — east (exposed)','East side','dresser','3/4','ps34',1,19.5,33.75,33.75);
-  add('dRec','Dresser left wall (set back, hidden)','Rec. wall','dresser','3/4','pf34',1,19.25,32.25);
-  add('dTB','Dresser top / bottom','Top/btm','dresser','3/4','pf34',2,19.5,29.25,29.25);
-  add('dBack','Dresser back (in dado)','Dresser back','dresser','1/4','pf14',1,32.6875,28.9375);
+  add('dEast','Dresser side — east (exposed)','East side','dresser','3/4','ps34',1,19.5,33,33);
+  add('dRec','Dresser left wall (set back, hidden)','Rec. wall','dresser','3/4','pf34',1,19.25,31.5);
+  add('dTB','Dresser bottom','Bottom','dresser','3/4','pf34',1,19.5,29.25,29.25);
+  add('dStrF','Dresser front stretcher (under the stone)','Front str.','dresser','3/4','pf34',1,3.5,29.25);
+  add('dStrR','Dresser rear stretcher (back dado)','Rear str.','dresser','3/4','pf34',1,4.25,29.25);
+  add('dBack','Dresser back (in dado)','Dresser back','dresser','1/4','pf14',1,31.9375,28.9375);
   add('oSideW','Open shelving side — west','West side','open','3/4','pf34',1,19.25,69.5,69.5);
   add('oSideE','Open shelving side — east (exposed)','East side','open','3/4','ps34',1,19.25,69.5,69.5);
   add('oTB','Open shelving top / bottom','Top/btm','open','3/4','pf34',2,19.25,37.5,37.5);
