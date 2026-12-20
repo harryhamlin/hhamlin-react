@@ -58,7 +58,7 @@ button[aria-pressed=true],button.on{background:var(--acc);color:var(--bg2);borde
 </style>
 <div class="band">
   <h1>North and south walls, in 3D</h1>
-  <p class="sub">Every carcass from the current blueprints: north wall rev. N (stone-topped dresser) and south wall rev. G (8 boxes, butcher-block bench top), with maple drawer and door pulls. Switch between Maple (a finished look, with grain, shadows and the room) and Blueprint. Drag to turn, scroll or pinch to zoom, and tap a panel for its cut size.</p>
+  <p class="sub">Every carcass from the current blueprints: north wall rev. N (stone-topped dresser) and south wall rev. G (8 boxes, butcher-block bench top), with maple drawer and door pulls. Press Room for an eye-level view inside the room, drawn from your photos. Switch between Maple (a finished look, with grain, shadows and the room) and Blueprint. Drag to turn, scroll or pinch to zoom, and tap a panel for its cut size.</p>
   <div class="tabs" id="walls" role="group" aria-label="Wall"></div>
   <div class="tabs" role="tablist" id="tabs"></div>
 </div>
@@ -69,7 +69,7 @@ button[aria-pressed=true],button.on{background:var(--acc);color:var(--bg2);borde
       <div class="tip" id="tip"></div>
       <div class="err" id="err">This view needs WebGL, which this browser hasn't enabled.</div>
       <div class="hud">
-        <button type="button" data-v="iso">Iso</button><button type="button" data-v="front">Front</button><button type="button" data-v="side">Side</button><button type="button" data-v="top">Top</button><button type="button" data-v="back">Back</button><span class="sep" aria-hidden="true"></span><button type="button" data-look="real">Maple</button><button type="button" data-look="bp">Blueprint</button>
+        <button type="button" data-v="iso">Iso</button><button type="button" data-v="front">Front</button><button type="button" data-v="side">Side</button><button type="button" data-v="top">Top</button><button type="button" data-v="back">Back</button><button type="button" data-v="room">Room</button><span class="sep" aria-hidden="true"></span><button type="button" data-look="real">Maple</button><button type="button" data-look="bp">Blueprint</button>
         <label>Explode <input type="range" id="ex" min="0" max="1" step="0.01" value="0" aria-label="Explode the parts apart"></label>
       </div>
     </div>
@@ -287,8 +287,22 @@ function oakTex(seed){const r=rng(seed),N=12,tone=[],jt=[];for(let k=0;k<N;k++){
     let kk=tone[k]*(1-.16*late-.10*(st(u*6,v*480)-.5)+.08*ray);
     const ju=Math.abs(((u-jt[k])%.5+.5)%.5); if(fv<.01||fv>.99||ju<.0015)kk*=.7;
     return [cl(196*kk),cl(170*kk*(1-.02*late)),cl(132*kk*(1-.05*late))]})}
+// maple LVP: 7" x 48" planks, micro-bevel seams, gentle maple grain; u runs along the plank
+function lvpTex(seed){const r=rng(seed),N=8,tone=[],jt=[];for(let k=0;k<N;k++){tone.push([.93+r()*.13,.93+r()*.13]);jt.push(r())}
+  const w1=pnoise(6,16,r),st=pnoise(5,600,r),lo=pnoise(3,4,r);
+  return canvasTex(2048,1024,(u,v)=>{const sv=v*N,k=Math.floor(sv),fv=sv-k,pu=((u-jt[k])%1+1)%1,seg=pu<.5?0:1;
+    const t=v*N*3+1.5*w1(u*6,v*16)+seg*.37,f=t-Math.floor(t),late=Math.pow(f,6)*.8;
+    let kk=tone[k][seg]*(1-.07*late-.06*(st(u*5,v*600)-.5)+.05*(lo(u*3,v*4)-.5));
+    const ju=Math.min(pu%.5,.5-pu%.5); if(fv<.007||fv>.993||ju<.0007)kk*=.8;
+    return [cl(219*kk),cl(190*kk*(1-.02*late)),cl(146*kk*(1-.05*late))]})}
+// soft daylight view out the windows: sky over blurred trees
+function outTex(seed){const r=rng(seed),cv=document.createElement('canvas');cv.width=1024;cv.height=512;const c=cv.getContext('2d');
+  const g=c.createLinearGradient(0,0,0,512);g.addColorStop(0,'#bcd6ec');g.addColorStop(.6,'#e3eef5');g.addColorStop(1,'#f2f4f2');c.fillStyle=g;c.fillRect(0,0,1024,512);
+  c.filter='blur(7px)';const gr=['#4f6b38','#6a8a48','#3a5530','#86a35c','#5c7a40'];
+  for(let i=0;i<260;i++){const x=r()*1024,y=150+r()*380,rad=14+r()*46;c.fillStyle=gr[Math.floor(r()*gr.length)];c.globalAlpha=.55+r()*.4;c.beginPath();c.arc(x,y,rad,0,7);c.fill()}
+  c.globalAlpha=1;c.filter='none';const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;return t}
 const TX={ply:mapleTex(11,[228,204,163],11,.035),face:mapleTex(23,[226,200,158],7,.05),solid:mapleTex(37,[222,192,146],16,.025),
-  bb:bbTex(5),stone:stoneTex(9),oak:oakTex(3)};
+  bb:bbTex(5),stone:stoneTex(9),lvp:lvpTex(3),out:outTex(4)};
 // per-material finish: texture, its size in inches (along grain × across), roughness
 const RM={ply:{t:'ply',L:[96,24],r:.58},front:{t:'face',L:[96,24],r:.55},maple:{t:'solid',L:[96,24],r:.5},
   back:{t:'ply',L:[96,24],r:.62,c:0xfbf6ee},rail:{c:0xc9b48f,r:.85},bb:{t:'bb',L:[96,24],r:.55},stone:{t:'stone',L:[48,48],r:.42},kick:{c:0x2f2b27,r:.9}};
@@ -335,17 +349,70 @@ for(const g in C) for(const p of C[g]){
 }
 // context: ply cap, frame, wall, floor grid (shown with all three)
 const ctxs={};
+// ---------- the room (from the two photos): room coords X west→east, Z north→south, Y up ----------
+const RW=132, RD=138, ROOMONLY=[];
+const ROOM={N:{n:[0,0,1],open:[{u0:41,u1:97,v0:64,v1:103,k:'win'}]},
+  S:{n:[0,0,-1],open:[]},
+  W:{n:[1,0,0],open:[{u0:RD-38.5,u1:RD-6.5,v0:0,v1:80,k:'door'}]},
+  E:{n:[-1,0,0],open:[{u0:4,u1:60,v0:38,v1:104,k:'win',tr:94},{u0:RD-64,u1:RD-24,v0:36,v1:104,k:'win',tr:94}]}};
+function makeRoom(withBed){
+  const G=new THREE.Group(), std=(c,r)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+  const wallM=std(0xeeeae3,.95), white=std(0xf5f4f1,.5), shade=std(0xf7f5f0,.9), black=new THREE.MeshStandardMaterial({color:0x1a1a1a,roughness:.5,metalness:.3});
+  const glass=new THREE.MeshStandardMaterial({color:0xdde8ee,roughness:.05,transparent:true,opacity:.16,depthWrite:false});
+  const outM=new THREE.MeshBasicMaterial({map:TX.out});
+  // wall-local (u along, v up, d = depth behind the wall face, + = outward) → room coords
+  const P3=(w,u,v,d)=>w==='N'?[u,v,-d]:w==='S'?[u,v,RD+d]:w==='W'?[-d,v,u]:[RW+d,v,u];
+  function wbox(w,u0,u1,v0,v1,d0,d1,m,cast){const a=P3(w,u0,v0,d0),b=P3(w,u1,v1,d1);
+    const mesh=new THREE.Mesh(new THREE.BoxGeometry(Math.abs(b[0]-a[0])||.01,Math.abs(b[1]-a[1])||.01,Math.abs(b[2]-a[2])||.01),m);
+    mesh.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);mesh.userData.cast=!!cast;G.add(mesh);return mesh}
+  function wplane(w,u0,u1,v0,v1,d,m){const mesh=new THREE.Mesh(new THREE.PlaneGeometry(u1-u0,v1-v0),m);
+    mesh.position.set(...P3(w,(u0+u1)/2,(v0+v1)/2,d));mesh.rotation.y={N:0,S:Math.PI,W:Math.PI/2,E:-Math.PI/2}[w];G.add(mesh);return mesh}
+  for(const w in ROOM){const L=(w==='N'||w==='S')?RW:RD, O=ROOM[w].open;
+    const us=[...new Set([0,L,...O.flatMap(o=>[o.u0,o.u1])])].sort((a,b)=>a-b), vs=[...new Set([0,H,...O.flatMap(o=>[o.v0,o.v1])])].sort((a,b)=>a-b);
+    for(let i=0;i<us.length-1;i++)for(let j=0;j<vs.length-1;j++){const cu=(us[i]+us[i+1])/2,cv=(vs[j]+vs[j+1])/2;
+      if(!O.some(o=>cu>o.u0&&cu<o.u1&&cv>o.v0&&cv<o.v1)) wplane(w,us[i],us[i+1],vs[j],vs[j+1],0,wallM)}
+    for(const o of O){
+      wbox(w,o.u0-.5,o.u0,o.v0,o.v1,0,5,wallM); wbox(w,o.u1,o.u1+.5,o.v0,o.v1,0,5,wallM); wbox(w,o.u0,o.u1,o.v1,o.v1+.5,0,5,wallM);
+      if(o.k==='win'){const um=(o.u0+o.u1)/2;
+        wbox(w,o.u0,o.u1,o.v0-.5,o.v0,0,5,wallM);
+        for(const f of [[o.u0,o.u0+2,o.v0,o.v1],[o.u1-2,o.u1,o.v0,o.v1],[o.u0,o.u1,o.v0,o.v0+2],[o.u0,o.u1,o.v1-2,o.v1],[um-1,um+1,o.v0,o.tr||o.v1]]) wbox(w,f[0],f[1],f[2],f[3],3,5,white);
+        if(o.tr) wbox(w,o.u0,o.u1,o.tr-1,o.tr+1,3,5,white);
+        wplane(w,o.u0,o.u1,o.v0,o.v1,4,glass);
+        wbox(w,o.u0+.3,o.u1-.3,o.v1-(o.tr?o.v1-o.tr+6:7),o.v1-(o.tr?o.v1-o.tr:0),.6,2.8,shade);   // raised cellular shade
+        ROOMONLY.push(wplane(w,o.u0-90,o.u1+90,o.v0-60,o.v1+60,70,outM));
+      }else{ // door: slab, casing, black hinges and lever
+        wbox(w,o.u0+.1,o.u1-.1,.6,o.v1-.1,1.2,2.6,white);
+        wbox(w,o.u0-3.5,o.u0,0,o.v1+3.5,-.6,0,white); wbox(w,o.u1,o.u1+3.5,0,o.v1+3.5,-.6,0,white); wbox(w,o.u0,o.u1,o.v1,o.v1+3.5,-.6,0,white);
+        for(const y of [9,40,70]) wbox(w,o.u1-.45,o.u1+.15,y,y+4,.7,1.3,black);
+        wbox(w,o.u0+1.6,o.u0+6,36,36.8,.2,1.2,black); wbox(w,o.u0+1.2,o.u0+3,35.2,37.6,.9,1.2,black);
+      }}}
+  // ceiling + drum light
+  const ce=new THREE.Mesh(new THREE.PlaneGeometry(RW,RD),new THREE.MeshStandardMaterial({color:0xf3f1ec,roughness:.95,emissive:0x8d8a84})); ce.rotation.x=Math.PI/2; ce.position.set(RW/2,H,RD/2); G.add(ce);
+  const drum=new THREE.Mesh(new THREE.CylinderGeometry(9.5,9.5,7,48,1,true),new THREE.MeshStandardMaterial({color:0xe9e7e2,roughness:.95,side:THREE.DoubleSide,emissive:0x2a2822}));
+  drum.position.set(RW/2,H-4,RD/2); G.add(drum); ROOMONLY.push(drum);
+  const dif=new THREE.Mesh(new THREE.CircleGeometry(9.4,48),new THREE.MeshBasicMaterial({color:0xfffaf0})); dif.rotation.x=Math.PI/2; dif.position.set(RW/2,H-7.5,RD/2); G.add(dif); ROOMONLY.push(dif);
+  // maple LVP floor, planks running north–south
+  const fg=new THREE.PlaneGeometry(RW,RD); fg.rotateX(-Math.PI/2); const U=fg.attributes.uv; for(let i=0;i<U.count;i++){const a=U.getX(i),b=U.getY(i);U.setXY(i,b,a)}
+  const ft=TX.lvp.clone(); ft.needsUpdate=true; ft.repeat.set(RD/96,RW/56);
+  const fl=new THREE.Mesh(fg,new THREE.MeshStandardMaterial({map:ft,roughness:.42})); fl.position.set(RW/2,0,RD/2); G.add(fl);
+  if(withBed){ // full bed (54 x 75) on a black metal platform frame, head on the north wall, right side on the east wall
+    const B0=RW-54, Z1=75, sheet=std(0xf4f2ee,.95), duv=std(0xf1eee8,.92);
+    const bx=(x0,x1,y0,y1,z0,z1,m)=>{const me=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),m);me.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);me.userData.cast=true;G.add(me);return me};
+    for(const [x,z] of [[B0+1,1],[RW-2.5,1],[B0+1,Z1-2.5],[RW-2.5,Z1-2.5],[(B0+RW)/2,Z1-2.5],[(B0+RW)/2,1]]) bx(x,x+1.5,0,13,z,z+1.5,black);
+    bx(B0+.5,RW-.5,12,14,.5,2,black); bx(B0+.5,RW-.5,12,14,Z1-2,Z1-.5,black); bx(B0+.5,B0+2,12,14,.5,Z1-.5,black); bx(RW-2,RW-.5,12,14,.5,Z1-.5,black);
+    bx(B0,RW,14,24,0,Z1,sheet);
+    bx(B0-1.2,RW,24,25.8,13,Z1+1.2,duv); bx(B0-1.4,B0,15,25.8,13,Z1+1.2,duv); bx(B0-1.2,RW,15,25.8,Z1,Z1+1.4,duv);
+    const fold=bx(B0-1.3,RW,25.6,27.2,13,19,duv);
+    for(const x of [B0+13.5,RW-13.5]){const p=new THREE.Mesh(new THREE.SphereGeometry(1,32,16),sheet);p.scale.set(12.5,3.6,8.5);p.position.set(x,27.2,7.5);p.userData.cast=true;G.add(p)}}
+  G.traverse(o=>{if(o.isMesh){o.receiveShadow=true;o.castShadow=!!o.userData.cast}});
+  G.userData.look='real'; return G}
+const ROOMCAM={north:{p:[40,63,RD-21-16],t:[66,50,-21]},south:{p:[RW-62,63,RD-19-16],t:[60,48,-19]}};
 for(const w in WALLS){const W=WALLS[w],c=new THREE.Group();scene.add(c);ctxs[w]=c;
   c.add(boxMesh(0,W.w,3.5,4.25,-W.depth,0,{c:0x24507f,o:.9},'maple',w.length*3));
   c.add(boxMesh(0,W.frame,0,3.5,-W.depth,-(W.depth-W.fd),{c:0x163f6b,o:.5},'kick'));
   const grid=new THREE.GridHelper(200,50,0x4d7fb8,0x2d5c91); grid.position.set(W.w/2,0,-10); grid.userData.look='bp'; c.add(grid);
   const wl=new THREE.Mesh(new THREE.PlaneGeometry(W.w+22,110),new THREE.MeshBasicMaterial({color:0x123a66,transparent:true,opacity:.55,side:THREE.DoubleSide})); wl.position.set(W.w/2,55,-W.depth-0.05); wl.userData.look='bp'; c.add(wl);
-  // the room, for the maple look: warm white wall, white-oak floor
-  const rw=new THREE.Mesh(new THREE.PlaneGeometry(W.w+400,H),new THREE.MeshStandardMaterial({color:0xece7df,roughness:.95}));
-  rw.position.set(W.w/2,H/2,-W.depth-0.02); rw.receiveShadow=true; rw.userData.look='real'; c.add(rw);
-  const ft=TX.oak.clone(); ft.needsUpdate=true; ft.repeat.set((W.w+400)/60,240/60);
-  const fl=new THREE.Mesh(new THREE.PlaneGeometry(W.w+400,240),new THREE.MeshStandardMaterial({map:ft,roughness:.6}));
-  fl.rotation.x=-Math.PI/2; fl.position.set(W.w/2,0,-W.depth+120); fl.receiveShadow=true; fl.userData.look='real'; c.add(fl);}
+  const rm=makeRoom(w==='north'); if(w==='north') rm.position.set(0,0,-21); else {rm.rotation.y=Math.PI; rm.position.set(RW,0,RD-19)} c.add(rm);}
 // dimension lines
 const dimMat=new THREE.LineBasicMaterial({color:0xffd84a});
 const dimG=new THREE.Group(); scene.add(dimG); let dimLabels=[];
@@ -364,11 +431,18 @@ function setDims(b){
   add([x1,y1,z0],[x1,y1,z1],[0,5,0],fr(z1-z0)+'"');
 }
 // camera orbit
-let tgt=new THREE.Vector3(), sph={r:150,th:.62,ph:1.12}, goal=null, cur='nl', wall='north';
+let roomCam=false; let tgt=new THREE.Vector3(), sph={r:150,th:.62,ph:1.12}, goal=null, cur='nl', wall='north';
 function place(){const s=Math.sin(sph.ph);cam.position.set(tgt.x+sph.r*s*Math.sin(sph.th),tgt.y+sph.r*Math.cos(sph.ph),tgt.z+sph.r*s*Math.cos(sph.th));cam.lookAt(tgt)}
 const VIEWS={iso:[.62,1.12],front:[0,Math.PI/2],side:[Math.PI/2,Math.PI/2],top:[0,0.02],back:[Math.PI,Math.PI/2]};
 let fitR=150;
-function setView(v){const [th,ph]=VIEWS[v];goal={th,ph,r:fitR};if(matchMedia('(prefers-reduced-motion: reduce)').matches){Object.assign(sph,goal);goal=null;place()}
+function setView(v){
+  if(v==='room'){if(cur!=='all')select('all'); if(!real)setLook(true); roomCam=true; cam.fov=66; cam.updateProjectionMatrix(); apply();
+    const R0=ROOMCAM[wall], d=new THREE.Vector3(...R0.p).sub(new THREE.Vector3(...R0.t)), r=d.length();
+    goal={th:Math.atan2(d.x,d.z),ph:Math.acos(d.y/r),r};
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){Object.assign(sph,goal);goal=null;place()}
+    document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v==='room')); return}
+  if(roomCam){roomCam=false; cam.fov=32; cam.updateProjectionMatrix(); apply()}
+  const [th,ph]=VIEWS[v];goal={th,ph,r:fitR};if(matchMedia('(prefers-reduced-motion: reduce)').matches){Object.assign(sph,goal);goal=null;place()}
   document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
 function bbox(gs){let a=[1e9,1e9,1e9,-1e9,-1e9,-1e9];for(const g of gs)for(const p of C[g]){if(!showBack&&(p.mat==='back'||p.mat==='rail'))continue;a=[Math.min(a[0],p.x0),Math.min(a[1],p.y0),Math.min(a[2],-p.d1),Math.max(a[3],p.x1),Math.max(a[4],p.y1),Math.max(a[5],-p.d0)]}return a}
 let showFronts=true, showBack=true, showDims=true, ex=0;
@@ -384,9 +458,11 @@ function apply(){
   const rad=0.5*Math.hypot(b[3]-b[0],b[4]-b[1],b[5]-b[2])*(1+ex*(cur==='all'?0.55:0.5));
   const vf=cam.fov*Math.PI/360, hf=Math.atan(Math.tan(vf)*cam.aspect);
   fitR=rad/Math.sin(Math.min(vf,hf))*1.08;
-  key.target.position.copy(tgt); key.position.copy(tgt).add(new THREE.Vector3(-.42,.62,.66).multiplyScalar(rad*2.2+60));
-  const sc=key.shadow.camera, sr=rad*1.25+(cur==='all'?30:6); sc.left=sc.bottom=-sr; sc.right=sc.top=sr; sc.near=1; sc.far=rad*5+200; sc.updateProjectionMatrix();
-  dimG.visible=showDims&&ex<0.02; if(showDims) setDims(b); dimLabels.forEach(l=>l.el.style.display=dimG.visible?'':'none');
+  if(roomCam) tgt.set(...ROOMCAM[wall].t); ROOMONLY.forEach(o=>o.visible=roomCam);
+  if(cur==='all'){const zc=RD/2-(wall==='north'?21:19); key.target.position.set(RW/2,45,zc); key.position.set(RW/2,45,zc).add(new THREE.Vector3(wall==='north'?.55:-.55,.62,.56).multiplyScalar(260))}
+  else{key.target.position.copy(tgt); key.position.copy(tgt).add(new THREE.Vector3(-.42,.62,.66).multiplyScalar(rad*2.2+60))}
+  const sc=key.shadow.camera, sr=cur==='all'?118:rad*1.25+6; sc.left=sc.bottom=-sr; sc.right=sc.top=sr; sc.near=1; sc.far=cur==='all'?600:rad*5+200; sc.updateProjectionMatrix();
+  dimG.visible=showDims&&ex<0.02&&!roomCam; if(showDims) setDims(b); dimLabels.forEach(l=>l.el.style.display=dimG.visible?'':'none');
   place();
 }
 function select(k){
